@@ -1,0 +1,34 @@
+@startuml D13_sequence_error_handling
+!include _style.iuml
+title D13 - Sequence Penanganan Kegagalan (API, DB, data corrupt, transform)
+autonumber
+participant "Airflow" as AF
+participant "Task" as T
+participant "ops.alert_log" as AL
+database "DWH" as DW
+database "quarantine/" as Q
+group API cuaca gagal
+  T -> T : retry HTTP 3x (1-2-4 dtk)
+  T -> AL : WARNING (DEGRADED)
+  T --> AF : sukses terdegradasi, pipeline lanjut
+end
+group Database terputus
+  T -> DW : connect
+  DW --> T : OperationalError
+  T -> T : retry koneksi 3x eksponensial
+  T --> AF : exception
+  AF -> AF : retry task 2x (backoff)
+  AF -> AL : on_retry WARNING / on_failure CRITICAL
+end
+group Berkas corrupt
+  T -> Q : salin berkas asli
+  T -> AL : WARNING, manifest QUARANTINED
+end
+group Transform/load gagal di tengah
+  T -> DW : INSERT dalam transaksi
+  T -> T : exception sebelum COMMIT
+  DW --> T : ROLLBACK (DWH utuh)
+  T -> AL : CRITICAL
+  AF -> T : re-run -> idempoten (ON CONFLICT)
+end
+@enduml

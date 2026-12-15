@@ -1,0 +1,39 @@
+@startuml D07_flow_extract
+!include _style.iuml
+title D07 - Flow Proses Extract / Ingestion (Sumber -> Bronze)
+start
+partition "Berkas POS (landing/pos)" {
+  :Daftar berkas *.csv di landing;
+  repeat
+    :Hitung SHA-256 isi berkas;
+    if (Checksum sudah ada di manifest?) then (ya)
+      :Catat DUPLICATE, pindah ke _archive;
+    else (tidak)
+      if (Nama sesuai POS_<KODE>_<YYYYMMDD>.csv\ndan header sesuai skema?) then (ya)
+        :Simpan byte-per-byte ke\nbronze/pos/business_date=/store_id=;
+        :Manifest INGESTED (baris, ukuran, tanggal, cabang);
+      else (tidak)
+        :Salin ke quarantine/run_id/;
+        :Manifest QUARANTINED + alasan;
+      endif
+      :Pindahkan berkas ke _archive;
+    endif
+  repeat while (masih ada berkas?)
+}
+partition "API cuaca Open-Meteo" {
+  :Tentukan rentang tanggal yang belum ada (incremental);
+  repeat
+    :HTTP GET (timeout 20 dtk);
+    backward:Tunggu 1-2-4 dtk (exponential backoff);
+  repeat while (gagal & percobaan < 3?) is (ya)
+  if (Berhasil?) then (ya)
+    :Simpan JSON ke bronze/weather/city=;
+  else (tidak)
+    :Task DEGRADED + alert WARNING\n(pipeline tetap lanjut);
+  endif
+}
+partition "Referensi" {
+  :Snapshot kalender libur (JSON) & store_master.xlsx\n(lewati bila checksum sama);
+}
+stop
+@enduml

@@ -1,0 +1,52 @@
+@startsalt D22_wireframe_dashboard
+scale 1.6
+title D22 - Wireframe Dashboard BI Marcapada (tab Ringkasan)
+{+
+{
+  {+
+   <b>Marcapada</b>
+   Filter data
+   .
+   Cabang
+   ^Banjarbaru, Banjarmasin, Kotabaru^
+   .
+   Rentang tanggal
+   "2023/01/01 - 2023/06/30"
+   .
+   Kategori produk
+   ^Semua kategori        ^
+   .
+   .
+   .
+   .
+   .
+  } | . |
+  {
+   { <b>Coffee Shop Marcapada</b> | .            | [Pipeline success] | [Periode data] }
+   <size:17><b>Dashboard Penjualan & Prakiraan Permintaan</b></size>
+   subjudul + sumber data (mart & hasil ML)
+   .
+   { [<b>Ringkasan</b>] | [Pola Jam & Hari] | [Produk & Segmen] | [Prakiraan & Staf] | [Kesehatan Data] }
+   .
+   {#
+    Total pendapatan | Transaksi | Unit terjual | Rata-rata/transaksi | Pertumbuhan
+    <b>Rp… M</b> | <b>…</b> | <b>…</b> | <b>Rp…</b> | <b>…%</b>
+    (delta) ~ sparkline | (delta) bar mini | (delta) ~ sparkline | (delta) ~ sparkline | bar mini
+   }
+   .
+   {#
+    <b>Tren pendapatan mingguan per cabang</b>          | <b>Kontribusi cabang</b>
+    grafik garis, Rp juta, hover                         | donat, total di tengah
+    .                                                    | .
+    .                                                    | .
+   }
+   .
+   {#
+    <b>Insight & rekomendasi</b>                         | <b>Pendapatan per kategori</b>
+    3 butir, dihitung dari filter aktif                  | bar horizontal, Rp juta
+    .                                                    | .
+   }
+  }
+}
+}
+@endsalt

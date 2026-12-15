@@ -1,0 +1,14 @@
+FROM apache/airflow:2.10.5-python3.12
+USER root
+# Versi client DIKUNCI sama dengan server (postgres:16 di docker-compose.yml).
+# Tanpa versi, apt memasang client terbaru dari repo PGDG (mis. 19) yang menulis dump
+# berisi "SET transaction_timeout" -> pg_restore ke server 16 gagal.
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client-16 \
+    && rm -rf /var/lib/apt/lists/*
+# Pastikan pg_dump/pg_restore versi 16 yang dipanggil walau client versi lain ikut terpasang
+ENV PATH="/usr/lib/postgresql/16/bin:${PATH}"
+USER airflow
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+    --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.12.txt || \
+    pip install --no-cache-dir -r /tmp/requirements.txt

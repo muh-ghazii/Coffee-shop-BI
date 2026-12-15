@@ -1,0 +1,86 @@
+# Docker Compose: PostgreSQL (DWH + metadata Airflow), MinIO (Data Lake S3),
+# Airflow (webserver + scheduler, LocalExecutor), dashboard Streamlit.
+# Pakai: cp .env.example .env  (ganti password)  ->  docker compose up -d --build
+x-airflow-common: &airflow-common
+  build: { context: ., dockerfile: docker/Dockerfile.airflow }
+  env_file: .env
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Makassar
+    AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: Asia/Makassar
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${DB_ADMIN_USER}:${DB_ADMIN_PASSWORD}@postgres:5432/airflow_meta
+    MARCAPADA_HOME: /opt/marcapada
+    MARCAPADA_ENV_FILE: /opt/marcapada/.env
+    PYTHONPATH: /opt/marcapada/src
+    DB_HOST: postgres
+    STORAGE_BACKEND: s3
+    S3_ENDPOINT_URL: http://minio:9000
+  volumes:
+    - ./:/opt/marcapada
+    - ./dags:/opt/airflow/dags
+  depends_on:
+    postgres: { condition: service_healthy }
+    minio: { condition: service_started }
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: marcapada-db
+    environment:
+      POSTGRES_USER: ${DB_ADMIN_USER}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      TZ: Asia/Makassar
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-airflow-db.sql:/docker-entrypoint-initdb.d/01_airflow.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_ADMIN_USER}"]
+      interval: 5s
+      retries: 20
+
+  minio:
+    # Image resmi minio/minio sudah dihapus dari Docker Hub (Sep 2026).
+    # Pengganti: build MinIO yang dipaketkan Bitnami (versi beku, tetap S3-compatible).
+    image: bitnamilegacy/minio:2025.7.23-debian-12-r5
+    container_name: marcapada-lake
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+      MINIO_CONSOLE_PORT_NUMBER: "9001"
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [miniodata:/bitnami/minio/data]
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command: -c "airflow db migrate &&
+      airflow users create -u admin -p admin -r Admin -f Admin -l Marcapada -e admin@example.com || true;
+      python -m marcapada.cli init-db"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports: ["8080:8080"]
+    depends_on:
+      airflow-init: { condition: service_completed_successfully }
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    depends_on:
+      airflow-init: { condition: service_completed_successfully }
+
+  dashboard:
+    build: { context: ., dockerfile: docker/Dockerfile.dashboard }
+    env_file: .env
+    environment: { DB_HOST: postgres }
+    ports: ["8501:8501"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  miniodata:

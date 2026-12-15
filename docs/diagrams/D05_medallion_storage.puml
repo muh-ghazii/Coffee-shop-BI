@@ -1,0 +1,22 @@
+@startsalt D05_medallion_storage
+scale 1.6
+title D05 - Struktur Penyimpanan Data Lake (Medallion) & Strategi Partisi
+{
+{T
+ + <b>datalake/</b>  (STORAGE_BACKEND=local)  atau  <b>s3://marcapada-lake/</b>  (MinIO)
+ ++ <b>bronze/</b>  raw, immutable, schema-on-read, dicadangkan harian (tar.gz)
+ +++ pos/business_date=YYYY-MM-DD/store_id=N/POS_BJM_20230615.csv
+ +++ holiday/year=2023/holidays_<timestamp>.json
+ +++ weather/city=<kota>/weather_<start>_<end>_<ts>.json  (Banjarmasin, Banjarbaru, Kotabaru)
+ +++ reference/store_master_<timestamp>.xlsx
+ ++ <b>silver/</b>  bersih, bertipe, terstandardisasi (Rupiah, kode cabang), Parquet zstd
+ +++ sales/business_date=YYYY-MM-DD/store_id=N/part.parquet  (overwrite deterministik)
+ +++ calendar/national_holidays.parquet, cuti_bersama.parquet, ramadan.parquet
+ +++ weather/weather_daily.parquet  (dedup kota-tanggal)
+ ++ <b>gold/</b>  mart terkurasi untuk BI/analis
+ +++ sales_daily_store.parquet, hourly_store.parquet, product_daily.parquet
+ ++ <b>quarantine/</b>run_<id>/  berkas rusak + rows.parquet (baris invalid)
+ ++ <b>_state/</b>run_<id>/  profile.json, transform.json, load.json (status antar-task)
+}
+}
+@endsalt

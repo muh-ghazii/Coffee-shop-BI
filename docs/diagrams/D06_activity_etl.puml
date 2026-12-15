@@ -1,0 +1,55 @@
+@startuml D06_activity_etl
+!include _style.iuml
+title D06 - Activity Diagram Proses ETL (Bronze -> Silver -> DWH)
+skinparam defaultFontSize 13
+start
+:Ambil berkas POS berstatus INGESTED
+dari ops.file_manifest;
+if (Ada berkas baru?) then (tidak)
+  :Tandai task SKIPPED;
+  stop
+else (ya)
+endif
+:Baca berkas bronze (CSV, dtype=str)
++ tambah file_id, tanggal berkas;
+partition "Validasi per baris (urutan eksekusi)" {
+  :TR-04 standardisasi teks (trim, spasi ganda, kategori kanonik)
+  TR-05 cek kolom wajib kosong
+  TR-03 konversi tipe data
+  TR-01/TR-02 parsing tanggal & jam + konsistensi dengan tanggal berkas
+  TR-06 validasi rentang (qty 1..50, harga > 0, jam 06-21)
+  TR-08 cabang terdaftar & atribut produk konsisten
+  TR-07 duplikat dalam batch & terhadap DWH;
+}
+fork
+  :Baris invalid
+  -> ops.quarantine_row
+  + quarantine/run_id/rows.parquet;
+fork again
+  :TR-09 harga Rupiah (bulat Rp100)
+  TR-10 kode cabang dari master
+  TR-11 revenue, jam, ukuran, grup
+  TR-12 flag varian harga;
+  :Tulis silver/sales/business_date=../
+  store_id=../part.parquet;
+end fork
+if (Quality Gate: % invalid <= 5%?) then (ya)
+  :COPY silver -> stg.sales_batch
+  Upsert dim_date, dim_store, dim_product;
+  :BEGIN; INSERT fact_sales ON CONFLICT DO NOTHING
+  Bangun ulang agregat untuk tanggal terdampak;
+  if (Rekonsiliasi baris cocok?) then (ya)
+    :COMMIT; manifest -> PROCESSED;
+  else (tidak)
+    :ROLLBACK; alert CRITICAL;
+    stop
+  endif
+  :DQ post-load (FK, rekonsiliasi agregat);
+else (tidak)
+  :Hentikan load, berkas ditahan,
+  alert CRITICAL, run FAILED;
+  stop
+endif
+:Publish gold (Parquet mart);
+stop
+@enduml

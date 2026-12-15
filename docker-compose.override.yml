@@ -1,0 +1,5 @@
+# Override lokal: PostgreSQL bawaan Windows sudah memakai port 5432,
+# jadi PostgreSQL container dipublikasikan ke host lewat 5433.
+services:
+  postgres:
+    ports: !override ["5433:5432"]

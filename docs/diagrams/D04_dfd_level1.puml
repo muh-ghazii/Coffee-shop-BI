@@ -1,0 +1,41 @@
+@startuml D04_dfd_level1
+!include _style.iuml
+title D04 - Data Flow Diagram Level 1
+top to bottom direction
+rectangle "POS cabang" as POS
+rectangle "Open-Meteo API" as API
+rectangle "Kalender/Master" as CAL
+usecase "1.0\nIngestion" as P1
+usecase "2.0\nTransform &\nValidasi" as P2
+usecase "3.0\nQuality Gate" as P3
+usecase "4.0\nLoad DWH" as P4
+usecase "5.0\nMachine\nLearning" as P5
+usecase "6.0\nDashboard &\nInsight" as P6
+database "D1 bronze" as D1
+database "D2 silver" as D2
+database "D3 quarantine" as D3
+database "D4 dw / mart" as D4
+database "D5 ml" as D5
+database "D6 ops" as D6
+rectangle "Manajemen" as MGT
+POS --> P1 : CSV harian
+API --> P1 : JSON cuaca
+CAL --> P1 : JSON/XLSX
+P1 --> D1 : berkas asli + checksum
+P1 --> D6 : manifest
+D1 --> P2
+P2 --> D2 : data bersih (Rp, cabang Kalsel)
+P2 --> D3 : baris invalid
+D2 --> P3
+P3 --> D6 : hasil DQ
+P3 --> P4 : lulus
+D2 --> P4
+P4 --> D4 : fakta & dimensi
+P4 --> D6 : lineage, status
+D4 --> P5
+P5 --> D5 : prakiraan, segmen, drift
+D4 --> P6
+D5 --> P6
+D6 --> P6
+P6 --> MGT : KPI & rekomendasi
+@enduml

@@ -1,0 +1,29 @@
+@startuml D19_activity_backup_dr
+!include _style.iuml
+title D19 - Activity Diagram Backup, Verifikasi, dan Disaster Recovery
+start
+partition "Backup harian (setelah load sukses)" {
+  :pg_dump -Fc skema ops, stg, dw, ml, mart;
+  :tar.gz folder bronze/;
+  :Catat path, SHA-256, ukuran di ops.backup_log;
+  :Retensi: 7 harian + 4 mingguan (sisanya PURGED);
+  :verify_backup: restore ke DB sementara\n-> cocokkan baris & pendapatan;
+}
+partition "Saat bencana" {
+  if (Jenis kerusakan?) then (skema/DB rusak)
+    :Buat skema kosong;
+    :pg_restore dump terbaru;
+    :apply_grants() (ACL skema);
+    :Verifikasi jumlah baris & pendapatan;
+  else (DWH & lake hilang total)
+    :Ekstrak arsip bronze ke lake baru;
+    :init-db (skema & role);
+    :register_bronze_pos -> manifest INGESTED;
+    :transform -> quality gate -> load;
+    :Bandingkan dengan angka produksi terakhir;
+  endif
+  :Jalankan ulang DAG untuk tanggal sesudah backup\n(idempoten, berkas landing di _archive);
+}
+:Catat RTO aktual; RPO <= 24 jam;
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml D21_deployment_docker
+!include _style.iuml
+title D21 - Deployment Diagram (Docker Compose)
+node "Host (Laptop/Server, Docker Engine)" {
+  node "postgres:16 (marcapada-db)" as PG {
+    database "marcapada_dw\n(ops, stg, dw, ml, mart)" as DW
+    database "airflow_meta" as AM
+  }
+  node "minio (marcapada-lake)\n:9000 API, :9001 console" as MINIO {
+    database "bucket marcapada-lake\nbronze/silver/gold" as BKT
+  }
+  node "airflow-init" as AI
+  node "airflow-webserver :8080" as AW
+  node "airflow-scheduler\n(LocalExecutor)" as AS
+  node "dashboard (Streamlit) :8501" as DSH
+  folder "volume: ./data, ./backups, ./logs, ./reports" as VOL
+}
+actor "Pengguna" as U
+AI --> PG : db migrate, init-db, user admin
+AS --> PG
+AS --> MINIO : boto3 (S3 API)
+AS --> VOL
+AW --> AM
+DSH --> DW : bi_reader
+U --> AW : http://localhost:8080
+U --> DSH : http://localhost:8501
+U --> MINIO : http://localhost:9001
+@enduml

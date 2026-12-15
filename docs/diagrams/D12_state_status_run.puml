@@ -1,0 +1,20 @@
+@startuml D12_state_status_run
+!include _style.iuml
+title D12 - State Diagram Status Run Pipeline (ops.pipeline_run)
+[*] --> RUNNING : start_run
+RUNNING --> SUCCESS : semua task SUCCESS/SKIPPED
+RUNNING --> DEGRADED : ada task DEGRADED\n(mis. API cuaca gagal)
+RUNNING --> FAILED : quality gate gagal /\ntask gagal setelah retry /\nrekonsiliasi gagal
+RUNNING --> SKIPPED : tidak ada data baru\n(semua task SKIPPED)
+FAILED --> RUNNING : re-run setelah perbaikan\n(idempoten)
+DEGRADED --> [*]
+SUCCESS --> [*]
+SKIPPED --> [*]
+state RUNNING {
+  [*] --> TaskRunning
+  TaskRunning --> TaskRetry : exception
+  TaskRetry --> TaskRunning : backoff 1-2-4 mnt
+  TaskRetry --> TaskFailed : retries habis
+  TaskRunning --> TaskSuccess
+}
+@enduml

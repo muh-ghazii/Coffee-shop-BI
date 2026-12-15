@@ -1,0 +1,88 @@
+@startuml D01_arsitektur_end_to_end
+!include _style.iuml
+title D01 - Arsitektur Big Data End-to-End Coffee Shop Marcapada (Kalimantan Selatan)
+top to bottom direction
+skinparam nodesep 16
+skinparam ranksep 42
+skinparam ComponentStyle rectangle
+
+package "1. Data Sources" as SRC {
+  component "POS Kasir 3 cabang\n(CSV harian per cabang)\n[internal]" as POS
+  component "Master cabang\n(store_master.xlsx)\n[internal]" as REF
+  component "Kalender libur nasional\n+ cuti bersama + Ramadan\n(JSON) [eksternal]" as HOL
+  component "Open-Meteo Historical\nWeather API (JSON)\n[eksternal]" as API
+}
+package "2. Ingestion" as ING {
+  component "ingest.py\nchecksum SHA-256, manifest,\nretry API, karantina berkas" as INGC
+}
+package "3. Data Lake (local / MinIO S3)" as LAKE {
+  database "BRONZE\nraw immutable\npartisi tanggal & cabang" as BR
+  database "SILVER\nclean & standardized\nParquet zstd" as SV
+  database "GOLD\nmart terkurasi\nParquet" as GD
+  database "QUARANTINE\nberkas/baris gagal" as QR
+}
+package "4. Processing (ETL)" as ETL {
+  component "transform.py\nTR-01..TR-12" as TR
+  component "quality.py\nQuality Gate <= 5%" as QG
+  component "load_dw.py\nstaging -> DWH\n(atomik, idempoten)" as LD
+}
+package "5. Data Warehouse PostgreSQL 16" as DWH {
+  database "stg\n(staging)" as STG
+  database "dw\nGalaxy schema\n5 dimensi + 4 fakta" as DW
+  database "mart\n(view OLAP)" as MART
+  database "ops\nlog, DQ, lineage,\nmanifest, alert" as OPS
+}
+package "6. Machine Learning" as MLP {
+  component "forecast.py\nXGBoost rasio-level" as FC
+  component "cluster.py\nK-Means produk" as CL
+  component "drift.py\nPSI / KS" as DR
+  database "ml\nregistry, metrik,\nforecast, staffing" as MLS
+}
+package "7. Presentasi" as PRES {
+  component "Dashboard Streamlit\n(role bi_reader)" as DASH
+  actor "Manajemen &\nManajer Cabang" as USR
+}
+package "Orkestrasi & Operasi" as OPSP {
+  component "Apache Airflow 2.10\nDAG marcapada_daily_pipeline\n02:00 WITA, retry,\ncallback, SLA" as AF #FBE3D9
+  component "backup.py\npg_dump + arsip bronze\nverifikasi restore" as BK #FBE3D9
+}
+AF -[hidden]down- BK
+POS -[hidden]right- REF
+REF -[hidden]right- HOL
+HOL -[hidden]right- API
+BR -[hidden]right- SV
+SV -[hidden]right- GD
+GD -[hidden]right- QR
+MART -[hidden]right- OPS
+FC -[hidden]right- CL
+CL -[hidden]right- DR
+DASH -right-> USR
+
+POS --> INGC
+REF --> INGC
+HOL --> INGC
+API --> INGC
+INGC --> BR : simpan bronze
+INGC ..> QR : berkas rusak
+BR --> TR : baca bronze
+TR -right-> QG : silver
+QG -right-> LD : lulus
+TR .up.> SV : tulis silver
+TR .up.> QR : baris invalid
+LD --> STG : COPY
+STG -right-> DW
+DW -right-> MART
+MART ..> GD : export Parquet
+MART --> FC
+DW --> CL
+FC --> MLS
+CL --> MLS
+DR --> MLS
+MART --> DASH
+MLS --> DASH
+OPS --> DASH
+QR -[hidden]right- AF
+AF ..> TR : orkestrasi setiap task
+BK ..> DWH : pg_dump (semua skema)
+BK ..> BR : arsip
+@enduml

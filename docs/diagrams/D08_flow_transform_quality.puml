@@ -1,0 +1,22 @@
+@startuml D08_flow_transform_quality
+!include _style.iuml
+title D08 - Data Flow Transform & Quality Gate
+left to right direction
+database "bronze/pos\n(raw CSV)" as B
+rectangle "Aturan validasi\nTR-01 tanggal\nTR-02 jam\nTR-03 tipe\nTR-05 missing\nTR-06 rentang\nTR-07 duplikat\nTR-08 referensial" as V
+rectangle "Standardisasi\nTR-04 teks\nTR-09 harga Rupiah\nTR-10 kode cabang\nTR-11 derivasi\nTR-12 varian harga" as L
+database "silver/sales\n(Parquet)" as S
+database "ops.quarantine_row\n+ quarantine/" as Q
+rectangle "QUALITY GATE\ninvalid <= 5%\n+ akurasi rekonsiliasi\n+ kelengkapan ID" as G #FBE3D9
+database "ops.dq_result" as DQ
+rectangle "Load DWH" as LD
+rectangle "Stop + alert\nCRITICAL" as STOP
+B --> V
+V --> L : baris valid
+V --> Q : baris invalid\n(rule_code, alasan, baris asli JSON)
+L --> S
+S --> G
+G --> DQ : hasil tiap cek
+G --> LD : LULUS
+G --> STOP : GAGAL
+@enduml

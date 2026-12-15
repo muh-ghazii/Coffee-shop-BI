@@ -1,0 +1,21 @@
+[theme]
+base = "light"
+# Palet bahan kopi: espresso (teks), roast (utama), caramel (aksen), crema (isian), daun & buah kopi (status)
+primaryColor = "#5C3A24"
+backgroundColor = "#F7F3EF"
+secondaryBackgroundColor = "#EFE6DC"
+textColor = "#2B1B12"
+linkColor = "#5C3A24"
+borderColor = "#E8DED3"
+showWidgetBorder = true
+baseRadius = "0.9rem"
+font = "'Poppins':https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+headingFont = "'Poppins':https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+chartCategoricalColors = ["#5C3A24", "#C68A4E", "#6E8B4E", "#B4462F", "#D9B98F", "#8A6A55", "#A9B98C"]
+
+[theme.sidebar]
+backgroundColor = "#FBF8F5"
+secondaryBackgroundColor = "#F2EAE1"
+
+[browser]
+gatherUsageStats = false

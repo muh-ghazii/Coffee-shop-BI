@@ -1,0 +1,30 @@
+@startuml D17_keamanan_rbac
+!include _style.iuml
+title D17 - Desain Keamanan: Role-Based Access Control PostgreSQL
+left to right direction
+skinparam nodesep 26
+skinparam ranksep 70
+actor "Airflow / ETL" as A1
+actor "Data Scientist" as A2
+actor "Manajemen\n(Dashboard)" as A3
+actor "DBA / Data Engineer" as A4
+rectangle "<b>Role etl_user</b>\n----\nops, stg, dw : R/W\nml : R" as R1
+rectangle "<b>Role ml_user</b>\n----\ndw, mart : R\nml : R/W" as R2
+rectangle "<b>Role bi_reader</b>\n----\nmart, ml : R\nops : R (view status saja)" as R3
+rectangle "<b>postgres (admin)</b>\n----\nDDL, backup, restore" as R4
+database "marcapada_dw\n----\nops | stg | dw | ml | mart" as DB
+A1 --> R1
+A2 --> R2
+A3 --> R3
+A4 --> R4
+R1 --> DB
+R2 --> DB
+R3 --> DB
+R4 --> DB
+note bottom of DB
+ Credential di .env (tidak di-commit; tersedia .env.example)
+ Docker: secret via environment; password tidak ada di kode/SQL
+ Uji akses: bi_reader DITOLAK menulis/menghapus,
+ ml_user DITOLAK mengubah dw
+end note
+@enduml

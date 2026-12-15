@@ -1,0 +1,252 @@
+[
+  {
+    "kode": "F1",
+    "skenario": "API cuaca gagal (HTTP 404)",
+    "perilaku_diharapkan": "retry 3x dengan backoff 1-2-4 dtk, task DEGRADED, alert WARNING, run tidak gagal",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      3813,
+      170090000
+    ],
+    "fakta_sesudah": [
+      3813,
+      170090000
+    ],
+    "run_id": 2,
+    "status": "DEGRADED",
+    "message": null,
+    "tasks": {
+      "extract_weather": "DEGRADED"
+    },
+    "alerts": [
+      "WARNING: Task extract_weather DEGRADED: cuaca gagal untuk 3 kota: Banjarmasin: API cuaca Banjarmasin gagal setelah 3 percobaan: HTTP 404: {\"error\":true,\"reason\":\"Not Fou"
+    ],
+    "durasi_retry_dtk": 50.4
+  },
+  {
+    "kode": "F2",
+    "skenario": "Database tidak dapat dihubungi (port salah/DB mati)",
+    "perilaku_diharapkan": "get_engine mencoba 3x (jeda 1-2-4 dtk) lalu ConnectionError; di Airflow task di-retry 2x lalu FAILED + alert",
+    "hasil": "LULUS",
+    "fakta_sebelum": null,
+    "fakta_sesudah": null,
+    "durasi_dtk": 7.6,
+    "log": [
+      "Koneksi DB (etl) gagal percobaan 2/3: (psycopg2.OperationalError) connection to server at \"localhost\" (127.0.0.1), port 5499 failed: Connection refused; tunggu 2.0s",
+      "Koneksi DB (etl) gagal percobaan 3/3: (psycopg2.OperationalError) connection to server at \"localhost\" (127.0.0.1), port 5499 failed: Connection refused; tunggu 4.0s",
+      "    raise ConnectionError(f\"Database tidak dapat dihubungi setelah {retries} percobaan: {last}\")",
+      "ConnectionError: Database tidak dapat dihubungi setelah 3 percobaan: (psycopg2.OperationalError) connection to server at \"localhost\" (127.0.0.1), port 5499 failed: Connection refused"
+    ]
+  },
+  {
+    "kode": "F3",
+    "skenario": "Berkas corrupt (biner acak) & header salah",
+    "perilaku_diharapkan": "berkas dipindah ke quarantine/, manifest QUARANTINED, DWH tidak berubah",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      3813,
+      170090000
+    ],
+    "fakta_sesudah": [
+      3813,
+      170090000
+    ],
+    "run_id": 3,
+    "status": "SUCCESS",
+    "message": null,
+    "tasks": {
+      "extract_reference": "SUCCESS",
+      "extract_pos": "SUCCESS",
+      "extract_holidays": "SUCCESS",
+      "extract_weather": "SUCCESS",
+      "profile_raw": "SKIPPED",
+      "transform_external": "SUCCESS",
+      "transform_silver": "SKIPPED",
+      "quality_gate": "SKIPPED",
+      "load_staging": "SUCCESS",
+      "load_dimensions": "SUCCESS",
+      "load_facts": "SUCCESS",
+      "dq_post_load": "SUCCESS",
+      "publish_gold": "SUCCESS"
+    },
+    "alerts": [],
+    "berkas_karantina": [
+      {
+        "file_name": "POS_BJB_20230108.csv",
+        "status": "QUARANTINED",
+        "note": "header tidak sesuai skema POS: ['id;tanggal;jumlah']..."
+      },
+      {
+        "file_name": "POS_BJM_20230108.csv",
+        "status": "QUARANTINED",
+        "note": "berkas tidak dapat dibaca: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf4 in position 0: invalid continuation byte"
+      }
+    ]
+  },
+  {
+    "kode": "F4",
+    "skenario": "Batch dengan 30% baris invalid",
+    "perilaku_diharapkan": "quality gate FAIL, load DWH dihentikan, alert CRITICAL, berkas ditahan",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      3813,
+      170090000
+    ],
+    "fakta_sesudah": [
+      3813,
+      170090000
+    ],
+    "run_id": 4,
+    "status": "FAILED",
+    "message": "Quality gate: 29.69% baris invalid melebihi ambang 5.0% -> load DWH dihentikan",
+    "tasks": {
+      "extract_reference": "SUCCESS",
+      "extract_pos": "SUCCESS",
+      "extract_holidays": "SUCCESS",
+      "extract_weather": "DEGRADED",
+      "profile_raw": "SUCCESS",
+      "transform_external": "SUCCESS",
+      "transform_silver": "SUCCESS",
+      "quality_gate": "FAILED"
+    },
+    "alerts": [
+      "WARNING: Task extract_weather DEGRADED: cuaca gagal untuk 1 kota: Banjarmasin: API cuaca Banjarmasin gagal setelah 3 percobaan: ConnectionError: ('Connection aborted.', ",
+      "CRITICAL: Task quality_gate GAGAL: QualityGateFailed: 29.69% baris invalid melebihi ambang 5.0% -> load DWH dihentikan"
+    ],
+    "baris_buruk_disisipkan": 57,
+    "dq_gate": [
+      {
+        "details": "invalid 29.688%",
+        "status": "FAIL"
+      }
+    ]
+  },
+  {
+    "kode": "F5",
+    "skenario": "Batch dengan 2% harga negatif",
+    "perilaku_diharapkan": "gate LULUS, 2% baris ke ops.quarantine_row (TR-06), sisanya dimuat",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      3813,
+      170090000
+    ],
+    "fakta_sesudah": [
+      4004,
+      178924000
+    ],
+    "run_id": 5,
+    "status": "SUCCESS",
+    "message": null,
+    "tasks": {
+      "extract_reference": "SUCCESS",
+      "extract_pos": "SUCCESS",
+      "extract_holidays": "SUCCESS",
+      "extract_weather": "SKIPPED",
+      "profile_raw": "SUCCESS",
+      "transform_external": "SUCCESS",
+      "transform_silver": "SUCCESS",
+      "quality_gate": "SUCCESS",
+      "load_staging": "SUCCESS",
+      "load_dimensions": "SUCCESS",
+      "load_facts": "SUCCESS",
+      "dq_post_load": "SUCCESS",
+      "publish_gold": "SUCCESS"
+    },
+    "alerts": [],
+    "baris_dikarantina": 3,
+    "baris_dimuat": 191
+  },
+  {
+    "kode": "F6",
+    "skenario": "Proses load crash sebelum COMMIT",
+    "perilaku_diharapkan": "transaksi ROLLBACK (DWH utuh), berkas tetap INGESTED, re-run memuat data tanpa duplikasi",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      4004,
+      178924000
+    ],
+    "fakta_sesudah": [
+      4606,
+      205780500
+    ],
+    "run_crash": "FAILED",
+    "fakta_setelah_crash": [
+      4004,
+      178924000
+    ],
+    "berkas_tertunda": 3,
+    "run_ulang": "SUCCESS"
+  },
+  {
+    "kode": "F7",
+    "skenario": "Berkas POS yang sama dikirim ulang",
+    "perilaku_diharapkan": "checksum SHA-256 sudah ada -> manifest DUPLICATE, DWH tidak berubah",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      4606,
+      205780500
+    ],
+    "fakta_sesudah": [
+      4606,
+      205780500
+    ],
+    "run_id": 8,
+    "status": "SUCCESS",
+    "message": null,
+    "tasks": {
+      "extract_reference": "SUCCESS",
+      "extract_pos": "SUCCESS",
+      "extract_holidays": "SUCCESS",
+      "extract_weather": "SKIPPED",
+      "profile_raw": "SKIPPED",
+      "transform_external": "SUCCESS",
+      "transform_silver": "SKIPPED",
+      "quality_gate": "SKIPPED",
+      "load_staging": "SUCCESS",
+      "load_dimensions": "SUCCESS",
+      "load_facts": "SUCCESS",
+      "dq_post_load": "SUCCESS",
+      "publish_gold": "SUCCESS"
+    },
+    "alerts": []
+  },
+  {
+    "kode": "F8",
+    "skenario": "5 transaksi duplikat di dalam berkas",
+    "perilaku_diharapkan": "duplikat dikarantina (TR-07), unique key fact_sales terjaga",
+    "hasil": "LULUS",
+    "fakta_sebelum": [
+      4606,
+      205780500
+    ],
+    "fakta_sesudah": [
+      4768,
+      213182000
+    ],
+    "run_id": 9,
+    "status": "SUCCESS",
+    "message": null,
+    "tasks": {
+      "extract_reference": "SUCCESS",
+      "extract_pos": "SUCCESS",
+      "extract_holidays": "SUCCESS",
+      "extract_weather": "SUCCESS",
+      "profile_raw": "SUCCESS",
+      "transform_external": "SUCCESS",
+      "transform_silver": "SUCCESS",
+      "quality_gate": "SUCCESS",
+      "load_staging": "SUCCESS",
+      "load_dimensions": "SUCCESS",
+      "load_facts": "SUCCESS",
+      "dq_post_load": "SUCCESS",
+      "publish_gold": "SUCCESS"
+    },
+    "alerts": [],
+    "karantina": [
+      {
+        "rule_code": "TR-07",
+        "n": 5
+      }
+    ]
+  }
+]

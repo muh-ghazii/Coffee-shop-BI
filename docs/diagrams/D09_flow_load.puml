@@ -1,0 +1,24 @@
+@startuml D09_flow_load
+!include _style.iuml
+title D09 - Flow Proses Load ke Data Warehouse (Atomik & Idempoten)
+start
+:TRUNCATE stg.sales_batch, stg.weather_batch;
+:COPY silver -> staging (bulk load);
+:Upsert dimensi (SCD Tipe 1)\n dim_date 365 hari + libur/cuti/Ramadan/gajian\n dim_store dari store_master.xlsx\n dim_product (first/last sold);
+partition "SATU TRANSAKSI DATABASE" {
+  :expected = baris staging yang belum ada di fact_sales;
+  :INSERT fact_sales\n lookup surrogate key store & product\n ON CONFLICT (transaction_id) DO NOTHING;
+  :DELETE + INSERT fact_hourly_store_sales\n& fact_daily_product_sales (tanggal terdampak);
+  :Upsert fact_weather_daily;
+  :Hitung ulang product_price_variant & standard_price_idr;
+  if (inserted == expected?) then (ya)
+    :UPDATE manifest -> PROCESSED;
+    :COMMIT;
+  else (tidak)
+    :RAISE -> ROLLBACK otomatis;
+    stop
+  endif
+}
+:Catat lineage stg -> dw -> agregat;
+stop
+@enduml

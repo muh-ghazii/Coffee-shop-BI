@@ -1,0 +1,55 @@
+@startuml D10_dag_struktur
+!include _style.iuml
+title D10 - Struktur DAG Airflow marcapada_daily_pipeline (02:00 WITA)
+skinparam defaultFontSize 13
+start
+:start_run;
+note right
+ default_args: retries=2, retry_delay=1 mnt,
+ exponential backoff (maks 10 mnt),
+ execution_timeout 30 mnt, SLA 1 jam,
+ on_failure/on_retry/on_success callback -> ops.alert_log
+ catchup=False, max_active_runs=1
+end note
+partition "TaskGroup extract (paralel)" {
+  fork
+    :extract_reference;
+  fork again
+    :extract_pos;
+  fork again
+    :extract_holidays;
+  fork again
+    :extract_weather;
+  end fork
+}
+:profile_raw;
+partition "TaskGroup transform" {
+  :transform_external;
+  :transform_silver;
+}
+:quality_gate (retries=0); <<#FBE3D9>>
+partition "TaskGroup load" {
+  :load_staging;
+  :load_dimensions;
+  :load_facts;
+}
+:dq_post_load;
+:publish_gold;
+fork
+  :is_ml_day
+  (ShortCircuit: Minggu / force_ml);
+  partition "TaskGroup ml" {
+    :ml_forecast;
+    fork
+      :ml_cluster;
+    fork again
+      :ml_drift;
+    end fork
+  }
+fork again
+  :backup;
+  :verify_backup;
+end fork
+:end_run (trigger ALL_DONE);
+stop
+@enduml

@@ -1,0 +1,37 @@
+@startuml D24_etl_ringkas
+!include _style.iuml
+title D24 - Diagram ETL Ringkas Tiga Tahap (Extract → Transform → Load)
+
+skinparam rectangle {
+  BackgroundColor #FFFCF8
+  BorderColor #7B4B2A
+  RoundCorner 12
+}
+rectangle "Sumber" as SRC #F6EBDD {
+  file "POS CSV\n3 cabang/hari" as s1
+  file "store_master.xlsx" as s2
+  file "Kalender libur\n(JSON)" as s3
+  cloud "Open-Meteo API\n(JSON)" as s4
+}
+rectangle "1. EXTRACT\nextract_* (TaskGroup)" as E {
+  card "Baca berkas baru di landing\nSHA-256 → ops.file_manifest\nsalin byte-per-byte ke bronze\nAPI: retry 3× backoff 1-2-4 dtk\nberkas rusak → quarantine/" as e1
+}
+rectangle "2. TRANSFORM\nprofile_raw → transform_* → quality_gate" as T {
+  card "TR-01..TR-08 validasi & standardisasi\nTR-09 Rupiah, TR-10 cabang Kalsel\nTR-11 kolom turunan, TR-12 flag harga\nbaris invalid → ops.quarantine_row\nsilver Parquet zstd\nquality gate: invalid ≤ 5%" as t1
+}
+rectangle "3. LOAD\nload_staging → load_dimensions → load_facts" as L {
+  card "COPY ke stg.sales_batch\nupsert dim_date/time/store/product\nINSERT fact_sales ON CONFLICT DO NOTHING\nrebuild agregat tanggal terdampak\nrekonsiliasi baris & Rupiah → COMMIT" as l1
+}
+database "Data Warehouse\nPostgreSQL dw.*\n+ mart.* (view)" as DW
+s1 --> E
+s2 --> E
+s3 --> E
+s4 --> E
+E --> T : bronze/
+T --> L : silver/
+L --> DW : satu transaksi
+legend bottom right
+  Gagal quality gate → tahap Load dihentikan,
+  alert CRITICAL dicatat di ops.alert_log
+endlegend
+@enduml

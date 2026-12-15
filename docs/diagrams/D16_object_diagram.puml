@@ -1,0 +1,57 @@
+@startuml D16_object_diagram
+!include _style.iuml
+title D16 - Object Diagram: Satu Transaksi dari Sumber hingga Fakta
+object "baris_sumber : CSV bronze" as R {
+  transaction_id = "114301"
+  transaction_date = "2023-06-15"
+  transaction_time = "8:12:45"
+  transaction_qty = "2"
+  store_id = "1"
+  store_location = "Banjarmasin"
+  product_id = "61"
+  unit_price = "47500"
+  product_detail = "Dark chocolate Lg"
+}
+object "manifest : ops.file_manifest" as M {
+  file_name = "POS_BJM_20230615.csv"
+  sha256 = "9c1e..."
+  status = PROCESSED
+}
+object "baris_silver : silver/sales" as S {
+  business_date = 2023-06-15
+  hour_of_day = 8
+  store_id_src = 1
+  unit_price_src = 47500
+  unit_price_idr = 47500
+  revenue_idr = 95000
+  product_size = "Lg"
+  product_group = "Minuman"
+}
+object "store : dw.dim_store" as DS {
+  store_key = 1
+  store_code = "MCP-BJM"
+  store_name = "Marcapada Banjarmasin"
+  city = "Banjarmasin"
+}
+object "tanggal : dw.dim_date" as DD {
+  date_key = 20230615
+  day_name_id = "Kamis"
+  is_holiday = false
+}
+object "fakta : dw.fact_sales" as F {
+  transaction_id = 114301
+  date_key = 20230615
+  time_key = 812
+  hour_key = 8
+  store_key = 1
+  product_key = 61
+  quantity = 2
+  revenue_idr = 95000
+}
+R --> M : berasal dari
+R --> S : TR-01..TR-12
+S --> F : load (lookup SK)
+F --> DS
+F --> DD
+note bottom of F : Nilai contoh ilustratif;\nstruktur sesuai skema aktual
+@enduml

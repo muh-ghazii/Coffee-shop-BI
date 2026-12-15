@@ -1,0 +1,17 @@
+@startuml D03_dfd_level0
+!include _style.iuml
+title D03 - Data Flow Diagram Level 0 (Diagram Konteks)
+left to right direction
+rectangle "Sistem POS\n3 cabang" as POS
+rectangle "Kalender &\nMaster cabang" as CAL
+rectangle "Open-Meteo API" as API
+usecase "0\nPlatform Big Data\nMarcapada" as SYS
+rectangle "Manajemen &\nManajer Cabang" as MGT
+rectangle "Tim Data / TI" as TI
+POS --> SYS : berkas transaksi harian (CSV)
+CAL --> SYS : hari libur, cuti bersama,\nRamadan, master cabang
+API --> SYS : cuaca harian (JSON)
+SYS --> MGT : KPI, tren, insight,\nprakiraan & rencana staf
+SYS --> TI : status run, log, DQ,\nalert, lineage, backup
+TI --> SYS : konfigurasi, re-run,\nkeputusan karantina
+@enduml

@@ -1,0 +1,183 @@
+{
+  "skala": [
+    {
+      "label": "nyata_10%",
+      "rows": 10235,
+      "files": 54,
+      "total_s": 2.1,
+      "rows_per_s": 4868.1,
+      "peak_rss_mb": 303.6,
+      "extract_pos": 0.209,
+      "profile_raw": 0.159,
+      "transform_silver": 0.572,
+      "quality_gate": 0.008,
+      "load_staging": 0.286,
+      "load_dimensions": 0.075,
+      "load_facts": 0.42,
+      "dq_post_load": 0.065
+    },
+    {
+      "label": "nyata_25%",
+      "rows": 25317,
+      "files": 135,
+      "total_s": 4.32,
+      "rows_per_s": 5854.9,
+      "peak_rss_mb": 303.6,
+      "extract_pos": 0.593,
+      "profile_raw": 0.353,
+      "transform_silver": 1.286,
+      "quality_gate": 0.009,
+      "load_staging": 0.603,
+      "load_dimensions": 0.062,
+      "load_facts": 1.03,
+      "dq_post_load": 0.093
+    },
+    {
+      "label": "nyata_50%",
+      "rows": 54902,
+      "files": 270,
+      "total_s": 8.69,
+      "rows_per_s": 6314.7,
+      "peak_rss_mb": 303.6,
+      "extract_pos": 1.159,
+      "profile_raw": 0.654,
+      "transform_silver": 2.876,
+      "quality_gate": 0.006,
+      "load_staging": 1.218,
+      "load_dimensions": 0.095,
+      "load_facts": 2.225,
+      "dq_post_load": 0.164
+    },
+    {
+      "label": "nyata_100%",
+      "rows": 149116,
+      "files": 543,
+      "total_s": 19.39,
+      "rows_per_s": 7691.0,
+      "peak_rss_mb": 445.5,
+      "extract_pos": 2.246,
+      "profile_raw": 1.621,
+      "transform_silver": 6.12,
+      "quality_gate": 0.007,
+      "load_staging": 3.016,
+      "load_dimensions": 0.149,
+      "load_facts": 5.603,
+      "dq_post_load": 0.338
+    },
+    {
+      "label": "SINTETIS_x2",
+      "rows": 298232,
+      "files": 1086,
+      "total_s": 38.55,
+      "rows_per_s": 7736.4,
+      "peak_rss_mb": 552.8,
+      "extract_pos": 4.601,
+      "profile_raw": 3.283,
+      "transform_silver": 12.863,
+      "quality_gate": 0.007,
+      "load_staging": 5.38,
+      "load_dimensions": 0.197,
+      "load_facts": 11.399,
+      "dq_post_load": 0.511
+    },
+    {
+      "label": "SINTETIS_x4",
+      "rows": 596464,
+      "files": 2172,
+      "total_s": 76.9,
+      "rows_per_s": 7756.1,
+      "peak_rss_mb": 936.0,
+      "extract_pos": 9.478,
+      "profile_raw": 6.433,
+      "transform_silver": 25.281,
+      "quality_gate": 0.01,
+      "load_staging": 11.507,
+      "load_dimensions": 0.357,
+      "load_facts": 22.817,
+      "dq_post_load": 0.767
+    }
+  ],
+  "latensi_query": [
+    {
+      "query": "Pendapatan bulanan per cabang",
+      "atomik_ms": 27.25,
+      "agregat_ms": 2.62,
+      "percepatan_x": 10.4
+    },
+    {
+      "query": "Profil transaksi per jam per cabang",
+      "atomik_ms": 15.98,
+      "agregat_ms": 1.32,
+      "percepatan_x": 12.1
+    },
+    {
+      "query": "10 produk teratas per cabang",
+      "atomik_ms": 33.17,
+      "agregat_ms": 6.85,
+      "percepatan_x": 4.8
+    },
+    {
+      "query": "Mart harian dashboard (view)",
+      "atomik_ms": 22.8,
+      "agregat_ms": 7.01,
+      "percepatan_x": 3.3
+    }
+  ],
+  "ukuran_tabel_dw": [
+    {
+      "tabel": "fact_sales",
+      "ukuran_mb": 26.51
+    },
+    {
+      "tabel": "fact_daily_product_sales",
+      "ukuran_mb": 3.15
+    },
+    {
+      "tabel": "fact_hourly_store_sales",
+      "ukuran_mb": 0.69
+    },
+    {
+      "tabel": "dim_time",
+      "ukuran_mb": 0.23
+    },
+    {
+      "tabel": "dim_date",
+      "ukuran_mb": 0.1
+    },
+    {
+      "tabel": "fact_weather_daily",
+      "ukuran_mb": 0.1
+    },
+    {
+      "tabel": "dim_product",
+      "ukuran_mb": 0.08
+    },
+    {
+      "tabel": "dim_store",
+      "ukuran_mb": 0.07
+    },
+    {
+      "tabel": "product_price_variant",
+      "ukuran_mb": 0.06
+    },
+    {
+      "tabel": "dim_hour",
+      "ukuran_mb": 0.03
+    }
+  ],
+  "penyimpanan": {
+    "csv_sumber_mb": 13.33,
+    "baca_csv_dtk": 0.159,
+    "parquet_zstd_satu_berkas_mb": 1.35,
+    "baca_parquet_dtk": 0.062,
+    "rasio_kompresi_x": 9.9,
+    "bronze_csv_543_berkas_mb": 13.27,
+    "silver_parquet_543_partisi_mb": 8.07,
+    "baca_silver_543_partisi_dtk": 1.812,
+    "catatan": "silver menyimpan kolom turunan tambahan (IDR, revenue, group, size) dan dipartisi per tanggal/cabang"
+  },
+  "lingkungan": {
+    "cpu": 2,
+    "ram_gb": 8.4
+  }
+}

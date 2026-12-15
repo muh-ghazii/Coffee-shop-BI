@@ -1,0 +1,111 @@
+@startuml D14_erd_galaxy_schema
+!include _style.iuml
+title D14 - ERD Galaxy Schema Data Warehouse (skema dw)
+hide circle
+skinparam nodesep 30
+skinparam ranksep 70
+entity "dim_date" as DD {
+  * date_key : INTEGER <<PK>> (yyyymmdd)
+  --
+  full_date : DATE
+  day_of_month, month_num, month_name_id
+  quarter_num, year_num, iso_week
+  day_of_week, day_name_id, is_weekend
+  is_holiday, holiday_name
+  is_cuti_bersama, is_ramadan
+  is_payday_window
+}
+entity "dim_time" as DT {
+  * time_key : INTEGER <<PK>> (HHMM)
+  --
+  time_of_day, hour_of_day
+  minute_of_hour, day_part
+}
+entity "dim_hour" as DH {
+  * hour_key : SMALLINT <<PK>>
+  --
+  hour_label, day_part, is_peak_hour
+}
+entity "dim_store" as DS {
+  * store_key : SERIAL <<PK, SK>>
+  --
+  store_id_src <<NK>>, store_code
+  store_name, city, province
+  latitude, longitude
+  open_time, close_time, timezone
+  source_location
+}
+entity "dim_product" as DP {
+  * product_key : SERIAL <<PK, SK>>
+  --
+  product_id_src <<NK>>, product_name
+  product_type, product_category
+  product_group, product_size
+  standard_price_idr
+  first_sold_date, last_sold_date
+}
+entity "fact_sales\n(grain: 1 item transaksi)" as FS #F6EBDD {
+  * sales_key : BIGSERIAL <<PK>>
+  --
+  transaction_id <<DD, UNIQUE>>
+  date_key <<FK>>
+  time_key <<FK>>
+  hour_key <<FK>>
+  store_key <<FK>>
+  product_key <<FK>>
+  quantity, unit_price_idr, revenue_idr
+  file_id (lineage), load_run_id
+}
+entity "fact_hourly_store_sales\n(grain: cabang x jam x tanggal)" as FH #F6EBDD {
+  * date_key <<PK, FK>>
+  * hour_key <<PK, FK>>
+  * store_key <<PK, FK>>
+  --
+  transactions, quantity, revenue_idr
+}
+entity "fact_daily_product_sales\n(grain: produk x cabang x tanggal)" as FP #F6EBDD {
+  * date_key <<PK, FK>>
+  * store_key <<PK, FK>>
+  * product_key <<PK, FK>>
+  --
+  transactions, quantity
+  revenue_idr, avg_price_idr
+}
+entity "fact_weather_daily\n(grain: kota cabang x tanggal)" as FW #E6F2F0 {
+  * date_key <<PK, FK>>
+  * store_key <<PK, FK>>
+  --
+  temp_max_c, temp_min_c
+  precipitation_mm, rain_hours
+  weather_code, is_rainy_day
+}
+entity "product_price_variant" as PV {
+  * product_key <<PK, FK>>
+  * store_key <<PK, FK>>
+  * unit_price_idr <<PK>>
+  --
+  transactions, first_date, last_date
+  is_standard_price
+}
+' baris atas: dimensi waktu; tengah: fakta; bawah: dimensi cabang & produk
+DT ||--o{ FS
+DH ||--o{ FS
+DD ||--o{ FS
+DH ||--o{ FH
+DD ||--o{ FH
+DD ||--o{ FP
+DD ||--o{ FW
+FS }o--|| DS
+FS }o--|| DP
+FH }o--|| DS
+FP }o--|| DS
+FP }o--|| DP
+FW }o--|| DS
+DP ||--o{ PV
+DS ||--o{ PV
+DT -[hidden]right- DH
+DH -[hidden]right- DD
+FH -[hidden]right- FS
+FS -[hidden]right- FP
+FP -[hidden]right- FW
+@enduml

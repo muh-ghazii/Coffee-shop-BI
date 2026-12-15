@@ -1,0 +1,115 @@
+@startuml D15_class_diagram
+!include _style.iuml
+title D15 - Class/Module Diagram Aplikasi (package marcapada)
+top to bottom direction
+hide empty members
+skinparam nodesep 22
+skinparam ranksep 55
+class "dags/marcapada_daily_pipeline" as DAG <<Airflow DAG>>
+class "dashboard/app.py" as APP <<Streamlit>>
+package marcapada {
+  class pipeline <<module>> {
+    + run_pipeline(trigger, logical_date, with_ml, with_backup)
+  }
+  class ingest <<module>> {
+    + ingest_pos(run_id)
+    + ingest_weather(run_id, start, end)
+    + ingest_holidays(run_id)
+    + ingest_reference(run_id)
+    + register_bronze_pos(run_id)
+  }
+  class transform <<module>> {
+    + apply_rules(raw, known_tx, stores, products)
+    + transform_sales(run_id)
+    + transform_external(run_id)
+  }
+  class quality <<module>> {
+    + profile_raw(run_id)
+    + quality_gate(run_id)
+    + post_load_checks(run_id)
+  }
+  class load_dw <<module>> {
+    + load_staging(run_id)
+    + load_dimensions(run_id)
+    + load_facts(run_id)
+  }
+  class backup <<module>> {
+    + run_backup(run_id)
+    + verify_latest_backup(run_id)
+    + apply_retention()
+  }
+  package ml {
+    class forecast <<module>> {
+      + train_forecast(run_id)
+      + fit_predict(name, tr, te, params)
+    }
+    class cluster <<module>> {
+      + run_clustering(run_id)
+    }
+    class drift <<module>> {
+      + psi(ref, cur)
+      + run_drift(run_id)
+    }
+    class features <<module>> {
+      + load_hourly_panel()
+      + add_features(panel)
+    }
+  }
+  class TaskDegraded <<exception>>
+  class QualityGateFailed <<exception>>
+  class ops <<module>> {
+    + start_run(trigger, dag_run_id, logical_date)
+    + finish_run(run_id, status, message)
+    + alert(severity, message, run_id)
+    + record_lineage(run_id, src, tgt, trx, rows)
+    + tracked_task(name) <<decorator>>
+  }
+  interface Lake {
+    + put_bytes(key, data)
+    + get_bytes(key)
+    + list(prefix)
+    + exists(key)
+  }
+  class LocalLake
+  class S3Lake
+  class db <<module>> {
+    + get_engine(role, retries, backoff_s)
+    + transaction(role)
+    + read_sql(sql, role, params)
+    + copy_dataframe(conn, df, table, cols)
+  }
+  class Settings <<dataclass>> {
+    db_host, db_port, db_name
+    etl_user, ml_user, bi_user
+    lake_root, landing_dir, backup_dir
+    storage_backend, idr_per_unit
+    quality_gate_max_invalid_pct
+    weather_api_url, http_max_retries
+    + dsn(role) : str
+  }
+}
+DAG ..> pipeline
+DAG ..> ingest
+DAG ..> forecast
+pipeline ..> ingest
+pipeline ..> transform
+pipeline ..> quality
+pipeline ..> load_dw
+pipeline ..> backup
+quality ..> transform
+forecast ..> features
+drift ..> features
+ingest ..> Lake
+ingest ..> ops
+transform ..> Lake
+TaskDegraded ..> ops
+QualityGateFailed ..> quality
+load_dw ..> db
+ops ..> db
+APP ..> db
+Lake <|.. LocalLake
+Lake <|.. S3Lake
+db ..> Settings
+LocalLake -[hidden]down- forecast
+S3Lake -[hidden]down- cluster
+@enduml

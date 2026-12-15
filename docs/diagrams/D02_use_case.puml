@@ -1,0 +1,52 @@
+@startuml D02_use_case
+!include _style.iuml
+title D02 - Use Case Diagram Platform Big Data Marcapada
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 60
+actor "Pemilik Usaha" as OWN
+actor "Manajer Operasional" as OPSM
+actor "Manajer Cabang\n(Banjarmasin/\nBanjarbaru/Kotabaru)" as BM
+actor "Data Analyst / ML" as DA
+actor "Data Engineer" as DE
+actor "Sistem POS" as POS <<sistem>>
+actor "Open-Meteo API" as API <<sistem>>
+actor "Apache Airflow" as AF <<sistem>>
+rectangle "Platform Big Data Coffee Shop Marcapada" {
+  usecase "Melihat KPI & tren penjualan" as UC9
+  usecase "Melihat prakiraan &\nkebutuhan barista" as UC10
+  usecase "Memantau kesehatan\npipeline & data" as UC11
+  usecase "Melatih & mengevaluasi model" as UC7
+  usecase "Membuat prakiraan\n& rencana staf" as UC8
+  usecase "Menangani karantina & re-run" as UC12
+  usecase "Mengelola hak akses" as UC14
+  usecase "Backup & restore" as UC13
+  usecase "Menjalankan pipeline terjadwal" as UC3
+  usecase "Ingest ke Data Lake (bronze)" as UC4
+  usecase "Validasi & Quality Gate" as UC5
+  usecase "Memuat Data Warehouse" as UC6
+  usecase "Mengekspor transaksi harian" as UC1
+  usecase "Menyediakan data cuaca" as UC2
+}
+OWN --> UC9
+OPSM --> UC9
+OPSM --> UC10
+OPSM --> UC11
+BM --> UC9
+BM --> UC10
+DA --> UC7
+UC7 ..> UC8 : <<include>>
+DE --> UC11
+DE --> UC12
+DE --> UC13
+DE --> UC14
+UC3 <-- AF
+UC1 <-- POS
+UC2 <-- API
+UC4 <.. UC3 : <<include>>
+UC5 <.. UC3 : <<include>>
+UC6 <.. UC3 : <<include>>
+UC13 <.. UC3 : <<include>>
+UC4 <.. UC1 : <<trigger>>
+UC4 <.. UC2
+@enduml

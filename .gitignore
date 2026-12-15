@@ -1,0 +1,23 @@
+# credential
+.env
+# data turunan / state lokal (dapat dibangun ulang dari sumber)
+datalake/
+datalake_*/
+data/landing/
+data/landing_*/
+data/bench/
+backups/
+backups_*/
+logs/
+.airflow/
+__pycache__/
+*.pyc
+.pytest_cache/
+# lingkungan & IDE lokal
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+# hasil tangkapan sementara
+scripts/_*.py

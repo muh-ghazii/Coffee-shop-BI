@@ -1,0 +1,127 @@
+{
+ "cabang": [
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "rev": 2365111700.0,
+   "trx": 50735,
+   "qty": 71737,
+   "share": 33.84,
+   "ticket": 46616.96
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "rev": 2322439100.0,
+   "trx": 50599,
+   "qty": 70991,
+   "share": 33.23,
+   "ticket": 45898.91
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "rev": 2300572500.0,
+   "trx": 47782,
+   "qty": 71742,
+   "share": 32.92,
+   "ticket": 48147.26
+  }
+ ],
+ "dow": {
+  "Senin": 39106646.15384615,
+  "Selasa": 38252284.615384616,
+  "Rabu": 38582130.76923077,
+  "Kamis": 38756838.461538464,
+  "Jumat": 38989615.384615384,
+  "Sabtu": 38757792.0,
+  "Minggu": 37819350.0
+ },
+ "residual": {
+  "mean": -0.0007063492063491504,
+  "median": 0.44000000000000306,
+  "std": 13.159240457913565,
+  "p05": -22.960499999999993,
+  "p95": 18.479499999999984,
+  "n": 1260
+ },
+ "barista": {
+  "tepat_model_pct": 63.01587301587301,
+  "maks1_model_pct": 97.93650793650794,
+  "tepat_flat_pct": 38.492063492063494
+ },
+ "run2_total_s": 39.889101000000004,
+ "dq": [
+  {
+   "dimension": "gate",
+   "PASS": 2,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  {
+   "dimension": "uniqueness",
+   "PASS": 5,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  {
+   "dimension": "completeness",
+   "PASS": 7,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  {
+   "dimension": "accuracy",
+   "PASS": 8,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  {
+   "dimension": "consistency",
+   "PASS": 8,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  {
+   "dimension": "validity",
+   "PASS": 8,
+   "WARN": 0,
+   "FAIL": 0
+  },
+  {
+   "dimension": "integrity",
+   "PASS": 17,
+   "WARN": 0,
+   "FAIL": 0
+  }
+ ],
+ "funnel": [
+  [
+   "Berkas POS bronze",
+   543,
+   "berkas"
+  ],
+  [
+   "Baris mentah (bronze)",
+   149116,
+   "baris"
+  ],
+  [
+   "Baris silver valid",
+   149116,
+   "baris"
+  ],
+  [
+   "dw.fact_sales",
+   149116,
+   "baris"
+  ],
+  [
+   "dw.fact_daily_product_sales",
+   31764,
+   "baris"
+  ],
+  [
+   "dw.fact_hourly_store_sales",
+   6863,
+   "baris"
+  ]
+ ]
+}

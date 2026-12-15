@@ -1,0 +1,1261 @@
+{
+ "kpi": {
+  "pendapatan_idr": 6988123300.0,
+  "transaksi": 149116,
+  "unit": 214470,
+  "hari": 181,
+  "rata2_pendapatan_harian": 38608416.02209945,
+  "rata2_per_transaksi": 46863.67190643526,
+  "pendapatan_bulanan": {
+   "1": 816777400,
+   "2": 761451900,
+   "3": 988346800,
+   "4": 1189410800,
+   "5": 1567277600,
+   "6": 1664858800
+  },
+  "transaksi_bulanan": {
+   "1": 17314,
+   "2": 16359,
+   "3": 21229,
+   "4": 25335,
+   "5": 33527,
+   "6": 35352
+  },
+  "ticket_bulanan": {
+   "1": 47174,
+   "2": 46546,
+   "3": 46556,
+   "4": 46947,
+   "5": 46747,
+   "6": 47094
+  },
+  "pertumbuhan_jan_jun_pct": 103.83262318472575,
+  "pertumbuhan_transaksi_pct": 104.18158715490353,
+  "perubahan_ticket_pct": -0.17090863825692804
+ },
+ "cabang": [
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "rev": 2322439100.0,
+   "trx": 50599,
+   "share": 33.23,
+   "ticket": 45898.91
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "rev": 2365111700.0,
+   "trx": 50735,
+   "share": 33.84,
+   "ticket": 46616.96
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "rev": 2300572500.0,
+   "trx": 47782,
+   "share": 32.92,
+   "ticket": 48147.26
+  }
+ ],
+ "jam": {
+  "porsi_transaksi_07_10": 45.19367472303442,
+  "porsi_pendapatan_07_10": 45.801890759426065,
+  "jam_tersibuk": 10,
+  "trx_per_jam_puncak_rata2": 34.86342472840145,
+  "trx_per_jam_sore_15_19": 16.0218080888184,
+  "trx_jam_20": 10.220338983050848,
+  "maks_trx_per_jam": 123
+ },
+ "jam_cabang_puncak": {
+  "Marcapada Banjarmasin": 10,
+  "Marcapada Banjarbaru": 10,
+  "Marcapada Kotabaru": 10
+ },
+ "hari": {
+  "Senin": 13035548.717948718,
+  "Selasa": 12750761.538461538,
+  "Rabu": 12860710.256410256,
+  "Kamis": 12918946.153846154,
+  "Jumat": 12996538.461538462,
+  "Sabtu": 12919264.0,
+  "Minggu": 12606450.0
+ },
+ "weekend_vs_weekday_pct": -1.1826587990920512,
+ "efek_kalender_cuaca_pct_vs_tren": {
+  "libur_nasional": -2.750576008891631,
+  "n_libur": 12,
+  "cuti_bersama": -3.203847693251126,
+  "n_cuti": 10,
+  "ramadan": -1.1158199400609714,
+  "bukan_ramadan": -1.2513377160279089,
+  "periode_gajian": -4.48968377461014,
+  "bukan_gajian": -0.018424911864746388,
+  "hujan_ge_10mm": -1.8400407730753097,
+  "n_hujan": 81,
+  "kering_lt_1mm": 0.26597132504891374,
+  "korelasi_hujan_vs_deviasi": -0.02316370518396652
+ },
+ "kategori": [
+  {
+   "product_category": "Coffee",
+   "product_group": "Minuman",
+   "rev": 2699524500.0,
+   "qty": 89250,
+   "share": 38.63
+  },
+  {
+   "product_category": "Tea",
+   "product_group": "Minuman",
+   "rev": 1964059500.0,
+   "qty": 69737,
+   "share": 28.11
+  },
+  {
+   "product_category": "Bakery",
+   "product_group": "Makanan",
+   "rev": 823156400.0,
+   "qty": 23214,
+   "share": 11.78
+  },
+  {
+   "product_category": "Drinking Chocolate",
+   "product_group": "Minuman",
+   "rev": 724160000.0,
+   "qty": 17457,
+   "share": 10.36
+  },
+  {
+   "product_category": "Coffee beans",
+   "product_group": "Ritel",
+   "rev": 400852500.0,
+   "qty": 1828,
+   "share": 5.74
+  },
+  {
+   "product_category": "Branded",
+   "product_group": "Ritel",
+   "rev": 136070000.0,
+   "qty": 776,
+   "share": 1.95
+  },
+  {
+   "product_category": "Loose Tea",
+   "product_group": "Ritel",
+   "rev": 112136000.0,
+   "qty": 1210,
+   "share": 1.6
+  },
+  {
+   "product_category": "Flavours",
+   "product_group": "Add-on",
+   "rev": 84088000.0,
+   "qty": 10511,
+   "share": 1.2
+  },
+  {
+   "product_category": "Packaged Chocolate",
+   "product_group": "Ritel",
+   "rev": 44076400.0,
+   "qty": 487,
+   "share": 0.63
+  }
+ ],
+ "top10_produk": [
+  {
+   "product_name": "Sustainably Grown Organic Lg",
+   "product_category": "Drinking Chocolate",
+   "rev": 211517500.0
+  },
+  {
+   "product_name": "Dark chocolate Lg",
+   "product_category": "Drinking Chocolate",
+   "rev": 210060000.0
+  },
+  {
+   "product_name": "Latte Rg",
+   "product_category": "Coffee",
+   "rev": 191122500.0
+  },
+  {
+   "product_name": "Cappuccino Lg",
+   "product_category": "Coffee",
+   "rev": 176417500.0
+  },
+  {
+   "product_name": "Morning Sunrise Chai Lg",
+   "product_category": "Tea",
+   "rev": 173840000.0
+  },
+  {
+   "product_name": "Latte",
+   "product_category": "Coffee",
+   "rev": 172575000.0
+  },
+  {
+   "product_name": "Jamaican Coffee River Lg",
+   "product_category": "Coffee",
+   "rev": 164812500.0
+  },
+  {
+   "product_name": "Sustainably Grown Organic Rg",
+   "product_category": "Drinking Chocolate",
+   "rev": 162337500.0
+  },
+  {
+   "product_name": "Cappuccino",
+   "product_category": "Coffee",
+   "rev": 159975000.0
+  },
+  {
+   "product_name": "Brazilian Lg",
+   "product_category": "Coffee",
+   "rev": 151095000.0
+  }
+ ],
+ "varian_harga": {
+  "n": 80,
+  "trx_nonstd": 1262,
+  "trx": 149116
+ },
+ "forecast": [
+  {
+   "model": "B1_seasonal_naive",
+   "cv_MAE": 16.9754,
+   "cv_MSE": 586.6619,
+   "cv_RMSE": 24.0876,
+   "cv_MAPE": 62.213,
+   "cv_WAPE": 53.5891,
+   "cv_R2": 0.0512,
+   "cv_Bias": -1.1008,
+   "cv_WAPE_std": 4.316,
+   "test_MAE": 19.5627,
+   "test_MSE": 787.8817,
+   "test_RMSE": 28.0692,
+   "test_MAPE": 60.4437,
+   "test_WAPE": 51.7575,
+   "test_R2": 0.0925,
+   "test_Bias": -1.031,
+   "daily_MAE": 94.9643,
+   "daily_MSE": 13464.869,
+   "daily_RMSE": 116.0382,
+   "daily_MAPE": 17.1275,
+   "daily_WAPE": 16.75,
+   "daily_R2": -0.8592,
+   "daily_Bias": -15.4643,
+   "selected": false
+  },
+  {
+   "model": "B2_mean_4_minggu",
+   "cv_MAE": 13.8478,
+   "cv_MSE": 413.5327,
+   "cv_RMSE": 20.2557,
+   "cv_MAPE": 45.3596,
+   "cv_WAPE": 43.7937,
+   "cv_R2": 0.3212,
+   "cv_Bias": -3.6853,
+   "cv_WAPE_std": 3.0846,
+   "test_MAE": 16.4335,
+   "test_MSE": 556.639,
+   "test_RMSE": 23.5932,
+   "test_MAPE": 47.3852,
+   "test_WAPE": 43.4786,
+   "test_R2": 0.3588,
+   "test_Bias": -1.9192,
+   "daily_MAE": 80.6815,
+   "daily_MSE": 10287.7731,
+   "daily_RMSE": 101.4287,
+   "daily_MAPE": 14.2949,
+   "daily_WAPE": 14.2307,
+   "daily_R2": -0.4205,
+   "daily_Bias": -28.7887,
+   "selected": false
+  },
+  {
+   "model": "M1_ridge",
+   "cv_MAE": 13.0723,
+   "cv_MSE": 329.3512,
+   "cv_RMSE": 18.0872,
+   "cv_MAPE": 44.8203,
+   "cv_WAPE": 41.2471,
+   "cv_R2": 0.4627,
+   "cv_Bias": -1.1745,
+   "cv_WAPE_std": 1.1795,
+   "test_MAE": 16.1816,
+   "test_MSE": 479.174,
+   "test_RMSE": 21.89,
+   "test_MAPE": 49.0567,
+   "test_WAPE": 42.8121,
+   "test_R2": 0.4481,
+   "test_Bias": 3.0992,
+   "daily_MAE": 82.3801,
+   "daily_MSE": 10469.2873,
+   "daily_RMSE": 102.3195,
+   "daily_MAPE": 15.9708,
+   "daily_WAPE": 14.5303,
+   "daily_R2": -0.4455,
+   "daily_Bias": 46.488,
+   "selected": false
+  },
+  {
+   "model": "M2_random_forest",
+   "cv_MAE": 12.3681,
+   "cv_MSE": 312.1406,
+   "cv_RMSE": 17.6002,
+   "cv_MAPE": 44.1567,
+   "cv_WAPE": 39.1973,
+   "cv_R2": 0.4928,
+   "cv_Bias": -1.0584,
+   "cv_WAPE_std": 3.3945,
+   "test_MAE": 12.2582,
+   "test_MSE": 316.6867,
+   "test_RMSE": 17.7957,
+   "test_MAPE": 37.2067,
+   "test_WAPE": 32.432,
+   "test_R2": 0.6352,
+   "test_Bias": 0.9853,
+   "daily_MAE": 64.1659,
+   "daily_MSE": 6653.0036,
+   "daily_RMSE": 81.5659,
+   "daily_MAPE": 12.019,
+   "daily_WAPE": 11.3177,
+   "daily_R2": 0.0814,
+   "daily_Bias": 14.7799,
+   "selected": false
+  },
+  {
+   "model": "M3_xgboost",
+   "cv_MAE": 11.2596,
+   "cv_MSE": 258.7367,
+   "cv_RMSE": 16.0177,
+   "cv_MAPE": 41.2503,
+   "cv_WAPE": 35.737,
+   "cv_R2": 0.5783,
+   "cv_Bias": -1.7733,
+   "cv_WAPE_std": 3.8812,
+   "test_MAE": 10.9906,
+   "test_MSE": 247.4581,
+   "test_RMSE": 15.7308,
+   "test_MAPE": 33.7528,
+   "test_WAPE": 29.0781,
+   "test_R2": 0.715,
+   "test_Bias": -0.6659,
+   "daily_MAE": 58.7636,
+   "daily_MSE": 5880.4077,
+   "daily_RMSE": 76.6838,
+   "daily_MAPE": 10.7379,
+   "daily_WAPE": 10.3648,
+   "daily_R2": 0.1881,
+   "daily_Bias": -9.9878,
+   "selected": false
+  },
+  {
+   "model": "M4_xgboost_eksternal",
+   "cv_MAE": 11.3457,
+   "cv_MSE": 259.7776,
+   "cv_RMSE": 16.0255,
+   "cv_MAPE": 41.9096,
+   "cv_WAPE": 36.0161,
+   "cv_R2": 0.5787,
+   "cv_Bias": -1.7943,
+   "cv_WAPE_std": 4.234,
+   "test_MAE": 11.169,
+   "test_MSE": 257.9806,
+   "test_RMSE": 16.0618,
+   "test_MAPE": 34.5437,
+   "test_WAPE": 29.5501,
+   "test_R2": 0.7028,
+   "test_Bias": -1.368,
+   "daily_MAE": 63.7955,
+   "daily_MSE": 6579.6252,
+   "daily_RMSE": 81.1149,
+   "daily_MAPE": 11.4864,
+   "daily_WAPE": 11.2523,
+   "daily_R2": 0.0915,
+   "daily_Bias": -20.5196,
+   "selected": false
+  },
+  {
+   "model": "M5_xgboost_rasio",
+   "cv_MAE": 9.7058,
+   "cv_MSE": 195.0993,
+   "cv_RMSE": 13.8965,
+   "cv_MAPE": 35.2334,
+   "cv_WAPE": 30.9622,
+   "cv_R2": 0.6793,
+   "cv_Bias": -0.9517,
+   "cv_WAPE_std": 4.6989,
+   "test_MAE": 9.1739,
+   "test_MSE": 173.0311,
+   "test_RMSE": 13.1541,
+   "test_MAPE": 29.5673,
+   "test_WAPE": 24.2716,
+   "test_R2": 0.8007,
+   "test_Bias": -0.0007,
+   "daily_MAE": 43.5149,
+   "daily_MSE": 3529.8492,
+   "daily_RMSE": 59.4125,
+   "daily_MAPE": 8.1621,
+   "daily_WAPE": 7.6752,
+   "daily_R2": 0.5126,
+   "daily_Bias": -0.0104,
+   "selected": true
+  },
+  {
+   "model": "M6_xgboost_rasio_eksternal",
+   "cv_MAE": 9.9053,
+   "cv_MSE": 200.5193,
+   "cv_RMSE": 14.0828,
+   "cv_MAPE": 37.0452,
+   "cv_WAPE": 31.5906,
+   "cv_R2": 0.6719,
+   "cv_Bias": -0.3857,
+   "cv_WAPE_std": 4.902,
+   "test_MAE": 9.4798,
+   "test_MSE": 185.424,
+   "test_RMSE": 13.617,
+   "test_MAPE": 30.4897,
+   "test_WAPE": 25.0811,
+   "test_R2": 0.7864,
+   "test_Bias": 0.1283,
+   "daily_MAE": 47.6789,
+   "daily_MSE": 3883.8483,
+   "daily_RMSE": 62.3205,
+   "daily_MAPE": 8.9419,
+   "daily_WAPE": 8.4097,
+   "daily_R2": 0.4637,
+   "daily_Bias": 1.9248,
+   "selected": false
+  }
+ ],
+ "wape_per_jam": {
+  "6": 43.32,
+  "7": 29.87,
+  "8": 18.79,
+  "9": 20.05,
+  "10": 19.67,
+  "11": 26.77,
+  "12": 23.8,
+  "13": 24.16,
+  "14": 22.31,
+  "15": 24.31,
+  "16": 23.63,
+  "17": 24.23,
+  "18": 24.73,
+  "19": 26.08,
+  "20": 133.61
+ },
+ "batas_bawah_wape_poisson_pct": 12.096042343425218,
+ "drift": [
+  {
+   "reference_window": "latih 29-01..02-06",
+   "current_window": "hold-out 03-06..30-06",
+   "feature_name": "quantity",
+   "psi": 0.2988,
+   "ks_statistic": 0.2158,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "latih 29-01..02-06",
+   "current_window": "hold-out 03-06..30-06",
+   "feature_name": "lag_7d",
+   "psi": 0.3213,
+   "ks_statistic": 0.2222,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "latih 29-01..02-06",
+   "current_window": "hold-out 03-06..30-06",
+   "feature_name": "mean_4w_same_hour",
+   "psi": 0.7934,
+   "ks_statistic": 0.3621,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "latih 29-01..02-06",
+   "current_window": "hold-out 03-06..30-06",
+   "feature_name": "level_7d_store",
+   "psi": 6.3038,
+   "ks_statistic": 0.7949,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "latih 29-01..02-06",
+   "current_window": "hold-out 03-06..30-06",
+   "feature_name": "temp_max_c",
+   "psi": 0.286,
+   "ks_statistic": 0.1701,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "latih 29-01..02-06",
+   "current_window": "hold-out 03-06..30-06",
+   "feature_name": "precipitation_mm",
+   "psi": 0.4648,
+   "ks_statistic": 0.3184,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "Februari",
+   "current_window": "Juni",
+   "feature_name": "quantity",
+   "psi": 0.9249,
+   "ks_statistic": 0.3733,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "Februari",
+   "current_window": "Juni",
+   "feature_name": "lag_7d",
+   "psi": 0.9936,
+   "ks_statistic": 0.373,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "Februari",
+   "current_window": "Juni",
+   "feature_name": "mean_4w_same_hour",
+   "psi": 1.8219,
+   "ks_statistic": 0.5415,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "Februari",
+   "current_window": "Juni",
+   "feature_name": "level_7d_store",
+   "psi": 8.15,
+   "ks_statistic": 1.0,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "Februari",
+   "current_window": "Juni",
+   "feature_name": "temp_max_c",
+   "psi": 0.669,
+   "ks_statistic": 0.3151,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  },
+  {
+   "reference_window": "Februari",
+   "current_window": "Juni",
+   "feature_name": "precipitation_mm",
+   "psi": 1.0304,
+   "ks_statistic": 0.4016,
+   "ks_pvalue": 0.0,
+   "drift_status": "DRIFT"
+  }
+ ],
+ "model_drift": [
+  {
+   "week": 22,
+   "abs_err": 735.21,
+   "actual": 3273.0,
+   "predicted": 3533.75,
+   "mulai": "2023-06-03",
+   "selesai": "2023-06-04",
+   "WAPE": 22.463,
+   "cv_WAPE": 30.962,
+   "degradasi_pct_poin": -8.499
+  },
+  {
+   "week": 23,
+   "abs_err": 3052.0,
+   "actual": 11488.0,
+   "predicted": 11715.04,
+   "mulai": "2023-06-05",
+   "selesai": "2023-06-11",
+   "WAPE": 26.567,
+   "cv_WAPE": 30.962,
+   "degradasi_pct_poin": -4.395
+  },
+  {
+   "week": 24,
+   "abs_err": 3263.08,
+   "actual": 12104.0,
+   "predicted": 11981.44,
+   "mulai": "2023-06-12",
+   "selesai": "2023-06-18",
+   "WAPE": 26.959,
+   "cv_WAPE": 30.962,
+   "degradasi_pct_poin": -4.004
+  },
+  {
+   "week": 25,
+   "abs_err": 2731.02,
+   "actual": 12410.0,
+   "predicted": 12296.7,
+   "mulai": "2023-06-19",
+   "selesai": "2023-06-25",
+   "WAPE": 22.007,
+   "cv_WAPE": 30.962,
+   "degradasi_pct_poin": -8.956
+  },
+  {
+   "week": 26,
+   "abs_err": 1777.62,
+   "actual": 8349.0,
+   "predicted": 8096.18,
+   "mulai": "2023-06-26",
+   "selesai": "2023-06-30",
+   "WAPE": 21.291,
+   "cv_WAPE": 30.962,
+   "degradasi_pct_poin": -9.671
+  }
+ ],
+ "cluster_eval": [
+  {
+   "algorithm": "kmeans",
+   "k": 2,
+   "silhouette": 0.5767,
+   "davies_bouldin": 0.7812,
+   "calinski": 95.266,
+   "inertia": 252.0979,
+   "is_selected": false
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 2,
+   "silhouette": 0.5767,
+   "davies_bouldin": 0.7812,
+   "calinski": 95.266,
+   "inertia": NaN,
+   "is_selected": false
+  },
+  {
+   "algorithm": "kmeans",
+   "k": 3,
+   "silhouette": 0.5463,
+   "davies_bouldin": 0.8078,
+   "calinski": 66.1054,
+   "inertia": 206.108,
+   "is_selected": true
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 3,
+   "silhouette": 0.5463,
+   "davies_bouldin": 0.8078,
+   "calinski": 66.1054,
+   "inertia": NaN,
+   "is_selected": false
+  },
+  {
+   "algorithm": "kmeans",
+   "k": 4,
+   "silhouette": 0.5297,
+   "davies_bouldin": 1.0412,
+   "calinski": 61.9955,
+   "inertia": 162.451,
+   "is_selected": false
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 4,
+   "silhouette": 0.5515,
+   "davies_bouldin": 0.8461,
+   "calinski": 59.9928,
+   "inertia": NaN,
+   "is_selected": false
+  },
+  {
+   "algorithm": "kmeans",
+   "k": 5,
+   "silhouette": 0.5424,
+   "davies_bouldin": 0.9082,
+   "calinski": 57.7453,
+   "inertia": 137.2633,
+   "is_selected": false
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 5,
+   "silhouette": 0.5434,
+   "davies_bouldin": 0.8174,
+   "calinski": 54.3412,
+   "inertia": NaN,
+   "is_selected": false
+  },
+  {
+   "algorithm": "kmeans",
+   "k": 6,
+   "silhouette": 0.5282,
+   "davies_bouldin": 0.9417,
+   "calinski": 55.2992,
+   "inertia": 118.2324,
+   "is_selected": false
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 6,
+   "silhouette": 0.5458,
+   "davies_bouldin": 0.782,
+   "calinski": 51.9723,
+   "inertia": NaN,
+   "is_selected": false
+  },
+  {
+   "algorithm": "kmeans",
+   "k": 7,
+   "silhouette": 0.2721,
+   "davies_bouldin": 1.1027,
+   "calinski": 53.3802,
+   "inertia": 103.946,
+   "is_selected": false
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 7,
+   "silhouette": 0.5388,
+   "davies_bouldin": 0.866,
+   "calinski": 50.9289,
+   "inertia": NaN,
+   "is_selected": false
+  },
+  {
+   "algorithm": "kmeans",
+   "k": 8,
+   "silhouette": 0.2768,
+   "davies_bouldin": 0.9721,
+   "calinski": 51.658,
+   "inertia": 92.9876,
+   "is_selected": false
+  },
+  {
+   "algorithm": "agglomerative_ward",
+   "k": 8,
+   "silhouette": 0.2668,
+   "davies_bouldin": 1.0587,
+   "calinski": 50.7054,
+   "inertia": NaN,
+   "is_selected": false
+  }
+ ],
+ "cluster_summary": [
+  {
+   "cluster_id": 0,
+   "cluster_label": "Volume sedang, harga rendah, dominan pagi, fluktuatif",
+   "n_produk": 4,
+   "pendapatan_idr": 84088000.0,
+   "unit": 10511.0,
+   "harga_rata2": 8000.0,
+   "porsi_pagi": 0.6376,
+   "porsi_akhir_pekan": 0.2853,
+   "pertumbuhan": 2.0515,
+   "cv_harian": 0.8683
+  },
+  {
+   "cluster_id": 1,
+   "cluster_label": "Volume rendah, harga tinggi, dominan pagi, fluktuatif",
+   "n_produk": 24,
+   "pendapatan_idr": 693134900.0,
+   "unit": 4301.0,
+   "harga_rata2": 150320.6473,
+   "porsi_pagi": 0.6178,
+   "porsi_akhir_pekan": 0.2851,
+   "pertumbuhan": 1.9989,
+   "cv_harian": 1.3223
+  },
+  {
+   "cluster_id": 2,
+   "cluster_label": "Volume sedang, harga sedang, merata sepanjang hari, stabil",
+   "n_produk": 52,
+   "pendapatan_idr": 6210900400.0,
+   "unit": 199658.0,
+   "harga_rata2": 31548.3655,
+   "porsi_pagi": 0.4756,
+   "porsi_akhir_pekan": 0.2782,
+   "pertumbuhan": 2.0469,
+   "cv_harian": 0.4183
+  }
+ ],
+ "growth_ratio_stats": {
+  "count": 80.0,
+  "mean": 2.033,
+  "std": 0.223,
+  "min": 1.341,
+  "25%": 1.982,
+  "50%": 2.028,
+  "75%": 2.106,
+  "max": 2.767
+ },
+ "benchmark": [
+  {
+   "label": "nyata_10%",
+   "rows": 10235,
+   "files": 54,
+   "total_s": 2.1,
+   "rows_per_s": 4868.1,
+   "peak_rss_mb": 303.6,
+   "extract_pos": 0.209,
+   "profile_raw": 0.159,
+   "transform_silver": 0.572,
+   "quality_gate": 0.008,
+   "load_staging": 0.286,
+   "load_dimensions": 0.075,
+   "load_facts": 0.42,
+   "dq_post_load": 0.065
+  },
+  {
+   "label": "nyata_25%",
+   "rows": 25317,
+   "files": 135,
+   "total_s": 4.32,
+   "rows_per_s": 5854.9,
+   "peak_rss_mb": 303.6,
+   "extract_pos": 0.593,
+   "profile_raw": 0.353,
+   "transform_silver": 1.286,
+   "quality_gate": 0.009,
+   "load_staging": 0.603,
+   "load_dimensions": 0.062,
+   "load_facts": 1.03,
+   "dq_post_load": 0.093
+  },
+  {
+   "label": "nyata_50%",
+   "rows": 54902,
+   "files": 270,
+   "total_s": 8.69,
+   "rows_per_s": 6314.7,
+   "peak_rss_mb": 303.6,
+   "extract_pos": 1.159,
+   "profile_raw": 0.654,
+   "transform_silver": 2.876,
+   "quality_gate": 0.006,
+   "load_staging": 1.218,
+   "load_dimensions": 0.095,
+   "load_facts": 2.225,
+   "dq_post_load": 0.164
+  },
+  {
+   "label": "nyata_100%",
+   "rows": 149116,
+   "files": 543,
+   "total_s": 19.39,
+   "rows_per_s": 7691.0,
+   "peak_rss_mb": 445.5,
+   "extract_pos": 2.246,
+   "profile_raw": 1.621,
+   "transform_silver": 6.12,
+   "quality_gate": 0.007,
+   "load_staging": 3.016,
+   "load_dimensions": 0.149,
+   "load_facts": 5.603,
+   "dq_post_load": 0.338
+  },
+  {
+   "label": "SINTETIS_x2",
+   "rows": 298232,
+   "files": 1086,
+   "total_s": 38.55,
+   "rows_per_s": 7736.4,
+   "peak_rss_mb": 552.8,
+   "extract_pos": 4.601,
+   "profile_raw": 3.283,
+   "transform_silver": 12.863,
+   "quality_gate": 0.007,
+   "load_staging": 5.38,
+   "load_dimensions": 0.197,
+   "load_facts": 11.399,
+   "dq_post_load": 0.511
+  },
+  {
+   "label": "SINTETIS_x4",
+   "rows": 596464,
+   "files": 2172,
+   "total_s": 76.9,
+   "rows_per_s": 7756.1,
+   "peak_rss_mb": 936.0,
+   "extract_pos": 9.478,
+   "profile_raw": 6.433,
+   "transform_silver": 25.281,
+   "quality_gate": 0.01,
+   "load_staging": 11.507,
+   "load_dimensions": 0.357,
+   "load_facts": 22.817,
+   "dq_post_load": 0.767
+  }
+ ],
+ "query": [
+  {
+   "query": "Pendapatan bulanan per cabang",
+   "atomik_ms": 27.25,
+   "agregat_ms": 2.62,
+   "percepatan_x": 10.4
+  },
+  {
+   "query": "Profil transaksi per jam per cabang",
+   "atomik_ms": 15.98,
+   "agregat_ms": 1.32,
+   "percepatan_x": 12.1
+  },
+  {
+   "query": "10 produk teratas per cabang",
+   "atomik_ms": 33.17,
+   "agregat_ms": 6.85,
+   "percepatan_x": 4.8
+  },
+  {
+   "query": "Mart harian dashboard (view)",
+   "atomik_ms": 22.8,
+   "agregat_ms": 7.01,
+   "percepatan_x": 3.3
+  }
+ ],
+ "staffing": [
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 10,
+   "b": 5,
+   "qty": 59.34
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 11,
+   "b": 2,
+   "qty": 43.09
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 8,
+   "b": 4,
+   "qty": 56.19
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 14,
+   "b": 3,
+   "qty": 47.55
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 13,
+   "b": 3,
+   "qty": 46.81
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 12,
+   "b": 4,
+   "qty": 65.3
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 15,
+   "b": 3,
+   "qty": 64.0
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 16,
+   "b": 2,
+   "qty": 40.86
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 20,
+   "b": 1,
+   "qty": 0.26
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 19,
+   "b": 3,
+   "qty": 64.63
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 11,
+   "b": 3,
+   "qty": 61.55
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 14,
+   "b": 2,
+   "qty": 43.23
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 19,
+   "b": 1,
+   "qty": 0.73
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 12,
+   "b": 3,
+   "qty": 46.83
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 20,
+   "b": 1,
+   "qty": 0.0
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 16,
+   "b": 3,
+   "qty": 46.1
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 9,
+   "b": 4,
+   "qty": 54.47
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 14,
+   "b": 3,
+   "qty": 63.22
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 16,
+   "b": 3,
+   "qty": 63.11
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 19,
+   "b": 2,
+   "qty": 44.58
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 15,
+   "b": 3,
+   "qty": 46.48
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 6,
+   "b": 1,
+   "qty": 6.01
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 13,
+   "b": 3,
+   "qty": 41.52
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 17,
+   "b": 3,
+   "qty": 46.59
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 18,
+   "b": 2,
+   "qty": 25.68
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 9,
+   "b": 3,
+   "qty": 8.33
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 13,
+   "b": 3,
+   "qty": 64.0
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 10,
+   "b": 4,
+   "qty": 53.62
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 18,
+   "b": 3,
+   "qty": 46.45
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 8,
+   "b": 4,
+   "qty": 55.1
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 10,
+   "b": 3,
+   "qty": 10.4
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 20,
+   "b": 1,
+   "qty": 5.62
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 17,
+   "b": 3,
+   "qty": 61.36
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 7,
+   "b": 2,
+   "qty": 9.14
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 6,
+   "b": 1,
+   "qty": 0.0
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 12,
+   "b": 3,
+   "qty": 43.02
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 8,
+   "b": 3,
+   "qty": 10.8
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 6,
+   "b": 2,
+   "qty": 4.68
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 11,
+   "b": 3,
+   "qty": 52.97
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 7,
+   "b": 4,
+   "qty": 53.6
+  },
+  {
+   "store_name": "Marcapada Banjarbaru",
+   "hour_key": 18,
+   "b": 3,
+   "qty": 62.54
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 15,
+   "b": 3,
+   "qty": 44.51
+  },
+  {
+   "store_name": "Marcapada Kotabaru",
+   "hour_key": 17,
+   "b": 2,
+   "qty": 42.58
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 9,
+   "b": 5,
+   "qty": 57.04
+  },
+  {
+   "store_name": "Marcapada Banjarmasin",
+   "hour_key": 7,
+   "b": 3,
+   "qty": 13.28
+  }
+ ],
+ "dq": [
+  {
+   "stage": "post_load",
+   "dimension": "integrity",
+   "status": "PASS",
+   "n": 15
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "consistency",
+   "status": "PASS",
+   "n": 2
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "validity",
+   "status": "PASS",
+   "n": 8
+  },
+  {
+   "stage": "post_load",
+   "dimension": "uniqueness",
+   "status": "PASS",
+   "n": 3
+  },
+  {
+   "stage": "post_load",
+   "dimension": "accuracy",
+   "status": "PASS",
+   "n": 6
+  },
+  {
+   "stage": "post_load",
+   "dimension": "consistency",
+   "status": "PASS",
+   "n": 6
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "gate",
+   "status": "PASS",
+   "n": 2
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "accuracy",
+   "status": "PASS",
+   "n": 2
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "integrity",
+   "status": "PASS",
+   "n": 2
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "completeness",
+   "status": "PASS",
+   "n": 4
+  },
+  {
+   "stage": "post_load",
+   "dimension": "completeness",
+   "status": "PASS",
+   "n": 3
+  },
+  {
+   "stage": "pre_load",
+   "dimension": "uniqueness",
+   "status": "PASS",
+   "n": 2
+  }
+ ]
+}

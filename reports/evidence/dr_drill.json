@@ -1,0 +1,56 @@
+{
+  "D1": {
+    "skenario": "skema dw & mart terhapus pada DWH produksi",
+    "backup": "marcapada_dw_20261108_135905.dump",
+    "sebelum": [
+      149116,
+      6988123300,
+      6863,
+      31764,
+      80
+    ],
+    "sesudah_restore": [
+      149116,
+      6988123300,
+      6863,
+      31764,
+      80
+    ],
+    "cocok": true,
+    "rto_detik": 0.89,
+    "hak_akses_setelah_pg_restore": {
+      "etl_user_usage_dw": false,
+      "bi_reader_usage_mart": false,
+      "ml_user_usage_dw": false
+    },
+    "hak_akses_setelah_apply_grants": {
+      "etl_user_usage_dw": true,
+      "bi_reader_usage_mart": true,
+      "ml_user_usage_dw": true
+    },
+    "temuan": "pg_restore -n memulihkan tabel & GRANT tabel, tetapi tidak GRANT USAGE pada skema; runbook DR menambahkan langkah apply_grants()"
+  },
+  "D2": {
+    "skenario": "DWH & silver hilang total; dibangun ulang dari arsip bronze",
+    "arsip": "bronze_20261108_135905.tar.gz",
+    "produksi": [
+      149116,
+      6988123300,
+      6863,
+      31764,
+      80
+    ],
+    "hasil_rebuild": [
+      149116,
+      6988123300,
+      6863,
+      31764,
+      80
+    ],
+    "cocok": true,
+    "status_run": "SUCCESS",
+    "rto_detik": 19.34,
+    "catatan": "fact_weather tidak termasuk perbandingan; cuaca dimuat ulang dari bronze/weather"
+  },
+  "RPO": "<= 24 jam (backup harian setelah run sukses); bronze immutable + arsip landing -> data POS dapat diproses ulang"
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "role": "bi_reader",
+    "perintah": "SELECT count(*) FROM mart.sales_daily_store",
+    "diharapkan": "DIIZINKAN",
+    "hasil": "DIIZINKAN",
+    "sesuai": true
+  },
+  {
+    "role": "bi_reader",
+    "perintah": "SELECT count(*) FROM ops.file_manifest",
+    "diharapkan": "DITOLAK",
+    "hasil": "DITOLAK (permission denied for table file_manifest)",
+    "sesuai": true
+  },
+  {
+    "role": "bi_reader",
+    "perintah": "INSERT INTO ops.alert_log(severity,message) VALUES ('INFO','uji')",
+    "diharapkan": "DITOLAK",
+    "hasil": "DITOLAK (permission denied for table alert_log)",
+    "sesuai": true
+  },
+  {
+    "role": "bi_reader",
+    "perintah": "DELETE FROM dw.fact_sales WHERE false",
+    "diharapkan": "DITOLAK",
+    "hasil": "DITOLAK (permission denied for table fact_sales)",
+    "sesuai": true
+  },
+  {
+    "role": "ml_user",
+    "perintah": "SELECT count(*) FROM dw.fact_sales",
+    "diharapkan": "DIIZINKAN",
+    "hasil": "DIIZINKAN",
+    "sesuai": true
+  },
+  {
+    "role": "ml_user",
+    "perintah": "UPDATE dw.fact_sales SET quantity = quantity WHERE false",
+    "diharapkan": "DITOLAK",
+    "hasil": "DITOLAK (permission denied for table fact_sales)",
+    "sesuai": true
+  },
+  {
+    "role": "ml_user",
+    "perintah": "SELECT count(*) FROM ml.model_registry",
+    "diharapkan": "DIIZINKAN",
+    "hasil": "DIIZINKAN",
+    "sesuai": true
+  },
+  {
+    "role": "etl_user",
+    "perintah": "SELECT count(*) FROM dw.fact_sales",
+    "diharapkan": "DIIZINKAN",
+    "hasil": "DIIZINKAN",
+    "sesuai": true
+  },
+  {
+    "role": "etl_user",
+    "perintah": "DELETE FROM ml.model_registry WHERE false",
+    "diharapkan": "DITOLAK",
+    "hasil": "DITOLAK (permission denied for table model_registry)",
+    "sesuai": true
+  }
+]

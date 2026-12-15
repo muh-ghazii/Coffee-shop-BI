@@ -1,0 +1,31 @@
+@startuml D20_activity_ml
+!include _style.iuml
+title D20 - Activity Diagram Pipeline Machine Learning
+start
+:Baca mart.hourly_store + dim_date + fact_weather_daily (role ml_user);
+:Bangun panel lengkap cabang x tanggal x jam 06-20\n(jam tanpa transaksi = 0);
+:Feature engineering\n kalender, cabang, lag 7/14/21/28 hari,\n rata-rata 4 minggu, level 7 hari cabang, porsi jam,\n eksternal: libur, cuti, Ramadan, hujan, suhu;
+:Split temporal\n latih s.d. 2 Juni | hold-out 3-30 Juni (28 hari);
+:Tuning XGBoost (grid 8 kombinasi)\ndengan rolling-origin CV 4 x 14 hari;
+fork
+  :B1 seasonal naive;
+fork again
+  :B2 rata-rata 4 minggu;
+fork again
+  :M1 Ridge;
+fork again
+  :M2 Random Forest;
+fork again
+  :M3/M4 XGBoost (+ eksternal);
+fork again
+  :M5/M6 XGBoost target rasio-level (+ eksternal);
+end fork
+:Hitung MAE, MSE, RMSE, MAPE, WAPE, R2, Bias (CV, hold-out, harian);
+:Pilih model dengan WAPE CV terkecil;
+:Latih ulang model terpilih pada seluruh data;
+:Prakiraan 7 hari + rekomendasi barista (ceil(unit/25));
+:Simpan ml.model_registry, model_metric, forecast_hourly,\nstaffing_plan, feature_importance, artefak .pkl;
+:Uji drift data (PSI/KS) & model (WAPE mingguan);
+:K-Means produk k=2..8 vs Agglomerative (Silhouette, DBI);
+stop
+@enduml

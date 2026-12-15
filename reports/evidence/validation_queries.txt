@@ -1,0 +1,66 @@
+-- =====================================================================
+-- validation_queries.sql : query validasi DWH (dijalankan scripts/validate_dw.py)
+-- =====================================================================
+-- V01 jumlah baris & total pendapatan fakta atomik
+kode  baris   unit  pendapatan_idr
+ V01 149116 214470    6988123300.0
+
+-- V02 jumlah baris tiap tabel DWH
+kode                    tabel  count
+ V02                 dim_date    365
+ V02                 dim_time   1440
+ V02                 dim_hour     24
+ V02                dim_store      3
+ V02              dim_product     80
+ V02               fact_sales 149116
+ V02  fact_hourly_store_sales   6863
+ V02 fact_daily_product_sales  31764
+ V02       fact_weather_daily    546
+ V02    product_price_variant    259
+
+-- V03 integritas referensial: fakta tanpa dimensi (harus 0)
+kode  orphan_product  orphan_store  orphan_date
+ V03               0             0            0
+
+-- V04 rekonsiliasi fakta atomik vs agregat (harus sama)
+kode       atomik  agregat_jam  agregat_produk
+ V04 6988123300.0 6988123300.0    6988123300.0
+
+-- V05 rekonsiliasi dengan sumber: total nilai POS (dihitung di skrip) vs DWH
+kode  dihitung_ulang    tersimpan
+ V05    6988123300.0 6988123300.0
+
+-- V06 pendapatan per cabang (Rupiah)
+kode            store_name        city  transaksi  pendapatan_idr  porsi_pct
+ V06 Marcapada Banjarmasin Banjarmasin      50735    2365111700.0      33.84
+ V06  Marcapada Banjarbaru  Banjarbaru      50599    2322439100.0      33.23
+ V06    Marcapada Kotabaru    Kotabaru      47782    2300572500.0      32.92
+
+-- V07 pendapatan per bulan
+kode  month_num month_name_id  pendapatan_idr  transaksi
+ V07          1       Januari     816777400.0      17314
+ V07          2      Februari     761451900.0      16359
+ V07          3         Maret     988346800.0      21229
+ V07          4         April    1189410800.0      25335
+ V07          5           Mei    1567277600.0      33527
+ V07          6          Juni    1664858800.0      35352
+
+-- V08 lineage: berkas sumber per status
+kode source_system    status  berkas    baris
+ V08       holiday  INGESTED       3      NaN
+ V08           pos PROCESSED     543 149116.0
+ V08     reference  INGESTED       1      3.0
+ V08       weather  INGESTED       9      NaN
+
+-- V09 ringkasan data quality per tahap
+kode     stage status  count
+ V09 post_load   PASS     33
+ V09  pre_load   PASS     22
+
+-- V10 status run pipeline
+kode  run_id trigger_type  status  duration_s  rows_ingested  rows_loaded
+ V10       1      airflow SUCCESS       49.03         113764       113764
+ V10       2      airflow SUCCESS       40.02          35352        35352
+ V10       3      airflow SUCCESS       65.92              0            0
+
+-- V05b total sumber POS (qty x unit_price) = 6,988,123,300

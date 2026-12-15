@@ -1,0 +1,42 @@
+@startuml D11_sequence_run_harian
+!include _style.iuml
+title D11 - Sequence Diagram Run Harian Pipeline
+autonumber
+participant "Airflow\nScheduler" as AF
+participant "ops\n(pipeline_run,\ntask_log)" as OPS
+participant "ingest" as ING
+participant "Open-Meteo\nAPI" as API
+database "Data Lake" as LK
+participant "transform +\nquality" as TQ
+database "PostgreSQL\nDWH" as DW
+participant "ml" as ML
+participant "backup" as BK
+participant "Dashboard" as DB
+AF -> OPS : start_run (02:00 WITA)
+OPS --> AF : run_id (XCom)
+AF -> ING : extract_* (paralel)
+ING -> LK : simpan bronze + manifest
+ING -> API : GET cuaca (incremental)
+API --> ING : JSON harian
+ING -> LK : bronze/weather
+AF -> TQ : profile_raw, transform
+TQ -> LK : baca bronze, tulis silver
+TQ -> OPS : quarantine_row, dq_result
+alt invalid > 5%
+  TQ -> OPS : FAILED + alert CRITICAL
+  AF -> OPS : end_run -> FAILED
+else lulus
+  AF -> DW : load_staging, load_dimensions, load_facts (1 transaksi)
+  DW --> AF : COMMIT + rekonsiliasi
+  AF -> DW : dq_post_load
+  AF -> LK : publish_gold
+  opt hari Minggu / force_ml
+    AF -> ML : train_forecast, clustering, drift
+    ML -> DW : skema ml (forecast, staffing)
+  end
+  AF -> BK : pg_dump + arsip bronze
+  BK -> DW : restore uji ke DB sementara
+  AF -> OPS : end_run -> SUCCESS / DEGRADED
+end
+DB -> DW : baca mart, ml, ops (bi_reader)
+@enduml

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 290" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13" role="img" aria-label="Logo Marcapada">
+  <!-- emas: chevron puncak, cabang samping, batang -->
+  <g stroke="#C9B27C">
+    <path d="M100 14 L148 60 L196 14"/>
+    <path d="M18 98 L58 138"/>
+    <path d="M278 98 L238 138"/>
+    <path d="M8 146 L118 244 M40 175 L27 190 M63 196 L50 211 M87 217 L74 232"/>
+    <path d="M288 146 L178 244 M256 175 L269 190 M233 196 L246 211 M209 217 L222 232"/>
+    <path d="M148 234 L148 272 M128 274 L168 274"/>
+  </g>
+  <!-- hijau: tiga chevron dan dua tiang samping -->
+  <g stroke="#5E7B5C">
+    <path d="M66 36 L148 118 L230 36"/>
+    <path d="M94 120 L148 168 L202 120"/>
+    <path d="M98 176 L148 222 L198 176"/>
+    <path d="M40 66 L68 94 L68 196"/>
+    <path d="M256 66 L228 94 L228 196"/>
+  </g>
+</svg>

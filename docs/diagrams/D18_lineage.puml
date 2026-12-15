@@ -1,0 +1,37 @@
+@startuml D18_lineage
+!include _style.iuml
+title D18 - Data Lineage (dicatat otomatis di ops.lineage)
+top to bottom direction
+rectangle "landing/pos/*.csv\n(ekspor POS)" as L
+rectangle "bronze/pos" as B
+rectangle "silver/sales" as S
+rectangle "stg.sales_batch" as STG
+rectangle "dw.fact_sales" as F
+rectangle "dw.fact_hourly_store_sales\ndw.fact_daily_product_sales" as AG
+rectangle "mart.*" as M
+rectangle "gold/*.parquet" as G
+rectangle "ml.forecast_hourly\nml.staffing_plan" as ML
+rectangle "Dashboard" as D
+rectangle "Open-Meteo API" as API
+rectangle "bronze/weather" as BW
+rectangle "silver/weather" as SW
+rectangle "dw.fact_weather_daily" as FW
+L --> B : copy immutable + checksum
+B --> S : TR-01..TR-12
+S --> STG : COPY
+STG --> F : lookup SK + insert idempoten
+F --> AG : agregasi incremental
+AG --> M : view
+M --> G : export parquet
+M --> ML : feature engineering + XGBoost
+API --> BW : HTTP GET JSON
+BW --> SW : parse, dedup
+SW --> FW : upsert
+FW --> M
+M --> D
+ML --> D
+note bottom of F
+ setiap baris fakta menyimpan file_id (berkas asal) dan load_run_id (run pemuat)
+ -> dapat ditelusuri balik ke berkas bronze & ops.pipeline_run
+end note
+@enduml

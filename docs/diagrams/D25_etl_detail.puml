@@ -1,0 +1,63 @@
+@startuml D25_etl_detail
+!include _style.iuml
+title D25 - Diagram ETL Detail: Objek, Tabel, dan Kode Aturan
+top to bottom direction
+skinparam nodesep 22
+skinparam ranksep 48
+package "landing/ (sumber)" as LD {
+  artifact "POS_BJM_YYYYMMDD.csv\nPOS_BJB_YYYYMMDD.csv\nPOS_KTB_YYYYMMDD.csv" as pos
+  artifact "store_master.xlsx" as sm
+}
+package "bronze/ (immutable)" as BR {
+  artifact "pos/business_date=…/store_id=…/*.csv" as bpos
+  artifact "reference/*.xlsx" as bref
+  artifact "holiday/year=2023/*.json" as bhol
+  artifact "weather/city=…/*.json" as bwx
+}
+package "silver/ (Parquet zstd)" as SV {
+  artifact "sales/business_date=…/store_id=…" as ssales
+  artifact "calendar/ , weather/" as sext
+}
+package "stg" as STG {
+  card "stg.sales_batch" as stg
+  card "stg.weather_batch" as stgw
+}
+package "dw (galaxy schema)" as DW {
+  card "dim_store / dim_product" as ds
+  card "fact_sales" as fs
+  card "dim_date / dim_time / dim_hour" as dd
+  card "fact_weather_daily" as fw
+  card "fact_hourly_store_sales\nfact_daily_product_sales" as fa
+}
+package "ops (metadata)" as OPS {
+  card "ops.file_manifest" as fm
+  card "ops.quarantine_row" as qr
+  card "ops.dq_result" as dq
+  card "ops.lineage" as ln
+}
+pos --> bpos : ingest_pos (SHA-256)
+sm --> bref : ingest_reference
+bpos --> ssales : TR-01..TR-08
+bref --> ssales : TR-10 cabang Kalsel
+ssales --> ssales : TR-09, TR-11, TR-12
+bhol --> sext : transform_external
+bwx --> sext
+ssales --> stg : load_staging (COPY)
+sext --> stgw
+stg --> ds : load_dimensions
+stg --> fs : load_facts
+sext --> dd : flag kalender
+stgw --> fw
+fs --> fa : rebuild per\ntanggal terdampak
+bpos ..> fm : file_id
+bpos ..> qr : baris gagal TR-01..08
+ssales ..> dq : quality_gate ≤ 5%
+fs ..> ln : lineage + file_id
+fa -[hidden]down- OPS
+legend bottom
+  TR-01 tanggal = nama berkas | TR-02 jam | TR-03 tipe | TR-04 trim/kanonik | TR-05 wajib isi | TR-06 rentang
+  TR-07 duplikat | TR-08 referensi cabang/produk | TR-09 harga Rupiah (bulat Rp100) | TR-10 kode cabang
+  TR-11 kolom turunan | TR-12 flag harga
+  load_facts: INSERT ... ON CONFLICT (transaction_id) DO NOTHING; agregat dibangun ulang per tanggal terdampak
+endlegend
+@enduml

@@ -1,0 +1,14 @@
+# Pastikan skrip tetap berakhiran LF walau repositori di-clone di Windows (Docker/WSL)
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.puml text eol=lf
+*.iuml text eol=lf
+Dockerfile* text eol=lf
+Makefile text eol=lf
+*.png binary
+*.xlsx binary
+*.parquet binary

@@ -1,0 +1,28 @@
+@startuml D23_jadwal_harian
+!include _style.iuml
+title D23 - Urutan Jadwal Harian Pipeline (WITA / Asia/Makassar)
+start
+:<b>21:00</b> cabang tutup -> POS mengekspor\nPOS_<KODE>_<YYYYMMDD>.csv ke landing;
+:<b>02:00</b> Airflow memicu DAG (start_run);
+:<b>~02:00-02:01</b> extract paralel (POS, kalender, cuaca, master);
+:<b>~02:01</b> profile_raw -> transform -> quality_gate;
+:<b>~02:01-02:02</b> load staging -> dimensi -> fakta (1 transaksi);
+:<b>~02:02</b> dq_post_load -> publish_gold;
+fork
+  :backup + verify_backup\n(pg_dump, arsip bronze, uji restore);
+fork again
+  if (Hari Minggu atau force_ml?) then (ya)
+    :ml_forecast -> ml_cluster, ml_drift\n(~45 dtk);
+  else (tidak)
+    :ML dilewati (SKIPPED);
+  endif
+end fork
+:end_run -> status SUCCESS / DEGRADED / FAILED;
+:<b>06:00</b> data & rencana staf siap untuk briefing\nmanajer cabang sebelum jam sibuk 07.00;
+note right
+  Durasi terukur: run Jan-Mei 49 dtk,
+  run Juni + ML 40 dtk, run Minggu (retrain) 66 dtk.
+  SLA 1 jam memberi ruang > 3 jam sebelum 06:00.
+end note
+stop
+@enduml
